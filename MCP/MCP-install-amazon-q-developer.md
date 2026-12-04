@@ -1,6 +1,8 @@
 ---
 title: "Set Up the GitKraken MCP Server in Amazon Q Developer"
-description: "Install and configure the GitKraken MCP Server in Amazon Q Developer using the GitKraken CLI."
+description: "Add the GitKraken MCP Server to Amazon Q Developer from the MCP Servers pane in Q Chat, then set each toolset to Ask, Always Allow, or Deny."
+post_date: "2026-11-10 21:33:17"
+post_excerpt: "Add the GitKraken MCP Server to Amazon Q Developer from the MCP Servers pane in Q Chat, then set each toolset to Ask, Always Allow, or Deny."
 product: "GitKraken MCP Server"
 feature: "Getting Started"
 content_type: "install"
@@ -22,9 +24,12 @@ custom_fields:
     page_type: "content"
     home_group: "clients"
     home_order: 80
+    rank_math_description: "Add the GitKraken MCP Server to Amazon Q Developer from the MCP Servers pane in Q Chat, then set each toolset to Ask, Always Allow, or Deny."
 ---
 
 <kbd>Last updated: March 2026</kbd>
+
+Amazon Q Developer adds the GitKraken MCP Server from the MCP Servers pane in the Q Chat window, as a stdio server named `gitkraken` that runs `gk mcp`. After you save it, you can set each toolset to Ask, Always Allow, or Deny; by default, Q asks in the chat.
 
 > **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 

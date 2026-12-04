@@ -1,6 +1,8 @@
 ---
-title: "git_checkout"
-description: "Switch branches or restore working tree files (git checkout <branch>)."
+title: "git_checkout Tool in the GitKraken MCP Server"
+description: "Switch branches from an AI agent with git_checkout in the GitKraken MCP Server, which runs git checkout on the branch name you pass."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Switch branches from an AI agent with git_checkout in the GitKraken MCP Server, which runs git checkout on the branch name you pass."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 40
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "Switch branches from an AI agent with git_checkout in the GitKraken MCP Server, which runs git checkout on the branch name you pass."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Switch branches or restore working tree files (`git checkout <branch>`).
+Agents call `git_checkout` in the GitKraken MCP Server to switch branches or restore working tree files (`git checkout <branch>`). The `branch` parameter must be a valid branch name without spaces.
 
 Use this tool when you want to:
 

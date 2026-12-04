@@ -1,6 +1,8 @@
 ---
-title: "git_worktree"
-description: "List or add git worktrees. Use list to see all worktrees, or add to create a new one."
+title: "git_worktree Tool in the GitKraken MCP Server"
+description: "With the git_worktree tool, an agent connected to the GitKraken MCP Server can list a repository's Git worktrees or add a new one at a given path."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "With the git_worktree tool, an agent connected to the GitKraken MCP Server can list a repository's Git worktrees or add a new one at a given path."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 150
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "With the git_worktree tool, an agent connected to the GitKraken MCP Server can list a repository's Git worktrees or add a new one at a given path."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-List or add git worktrees. Use `list` to see all worktrees, or `add` to create a new one.
+Through the GitKraken MCP Server, `git_worktree` lists or adds Git worktrees (`git worktree`). Set `action` to `list` to see all worktrees, or to `add` to create a new one at `path`, optionally on an existing `branch`.
 
 Use this tool when you want to:
 

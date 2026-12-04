@@ -1,6 +1,8 @@
 ---
-title: "pull_request_assigned_to_me"
-description: "Search pull requests where you are the assignee, author, or reviewer."
+title: "pull_request_assigned_to_me Tool in the GitKraken MCP Server"
+description: "Find pull requests you authored, are assigned to, or review on GitHub, GitLab, Bitbucket, or Azure DevOps with pull_request_assigned_to_me in GitKraken MCP."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Find pull requests you authored, are assigned to, or review on GitHub, GitLab, Bitbucket, or Azure DevOps with pull_request_assigned_to_me in GitKraken MCP."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 10
     nav_parent: "mcp-tools-pull-requests"
     page_type: "content"
+    rank_math_description: "Find pull requests you authored, are assigned to, or review on GitHub, GitLab, Bitbucket, or Azure DevOps with pull_request_assigned_to_me in GitKraken MCP."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Search pull requests where you are the assignee, author, or reviewer.
+The GitKraken MCP Server's `pull_request_assigned_to_me` tool searches pull requests where you are the assignee, author, or reviewer on GitHub, GitLab, Bitbucket, Azure DevOps, or Azure DevOps Server. Pull requests where you are a requested reviewer are included when `reviewer` is true, on GitHub and GitLab only.
 
 Use this tool when you want to:
 

@@ -1,6 +1,8 @@
 ---
-title: "app_update_user_preferences"
-description: "Update GitKraken CLI user preferences for MCP apps. App-only; agents must not call this tool."
+title: "app_update_user_preferences Tool in the GitKraken MCP Server"
+description: "GitKraken MCP Apps use app_update_user_preferences to save collapsed-state and Launchpad preferences on the GitKraken MCP Server; agents must not call it."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "GitKraken MCP Apps use app_update_user_preferences to save collapsed-state and Launchpad preferences on the GitKraken MCP Server; agents must not call it."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 20
     nav_parent: "mcp-tools-mcp-apps"
     page_type: "content"
+    rank_math_description: "GitKraken MCP Apps use app_update_user_preferences to save collapsed-state and Launchpad preferences on the GitKraken MCP Server; agents must not call it."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Update GitKraken CLI user preferences for MCP apps. App-only; agents must not call this tool.
+In the GitKraken MCP Server, `app_update_user_preferences` saves GitKraken CLI user preferences for GitKraken MCP Apps, such as whether the Git Graph, Git Status, and Git Commit Composer apps start collapsed and which Launchpad view and filters are selected. Only GitKraken MCP Apps call it; agents must not call this tool.
 
 <!-- generated:tool:start -->
 

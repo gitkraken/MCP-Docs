@@ -1,6 +1,8 @@
 ---
-title: Example Workflows
-description: A collection of example workflows that demonstrate how to use the GitKraken MCP Server to automate common development tasks.
+title: Example Workflows for the GitKraken MCP Server
+description: "Ask an AI agent with the GitKraken MCP Server to list your assigned Jira and GitHub issues, branch from a Jira issue, or trace a change with git_blame."
+post_date: "2025-09-11 20:06:04"
+post_excerpt: "Ask an AI agent with the GitKraken MCP Server to list your assigned Jira and GitHub issues, branch from a Jira issue, or trace a change with git_blame."
 product: "GitKraken MCP Server"
 feature: "Example Workflows"
 content_type: "how-to"
@@ -25,11 +27,12 @@ custom_fields:
     entry_role: "Use"
     entry_title: "Example workflows"
     entry_desc: "Query assigned issues, start work on a Jira issue, and investigate change history"
+    rank_math_description: "Ask an AI agent with the GitKraken MCP Server to list your assigned Jira and GitHub issues, branch from a Jira issue, or trace a change with git_blame."
 ---
 
 <kbd>Last updated: March 2026</kbd>
 
-These example workflows show how an AI agent uses the **GitKraken MCP Server** to perform common Git and project management tasks, including querying assigned issues, starting work on a ticket, and investigating change history. Each workflow shows the agent prompt and the tools called.
+An AI agent connected to the **GitKraken MCP Server** can list the issues assigned to you in Jira or GitHub, create a branch to start work on a Jira issue, and find out who last changed a function and why. Each workflow gives the prompt to ask and the tools the agent calls.
 
 > **Requirements:**
 > - Pro or higher plan

@@ -1,6 +1,8 @@
 ---
-title: "pull_request_get_comments"
-description: "Get all comments on a pull request."
+title: "pull_request_get_comments Tool in the GitKraken MCP Server"
+description: "Read all comments on a GitHub, GitLab, Bitbucket, or Azure DevOps pull request with pull_request_get_comments, a read-only GitKraken MCP tool."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Read all comments on a GitHub, GitLab, Bitbucket, or Azure DevOps pull request with pull_request_get_comments, a read-only GitKraken MCP tool."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 40
     nav_parent: "mcp-tools-pull-requests"
     page_type: "content"
+    rank_math_description: "Read all comments on a GitHub, GitLab, Bitbucket, or Azure DevOps pull request with pull_request_get_comments, a read-only GitKraken MCP tool."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Get all comments on a pull request.
+`pull_request_get_comments` gets all comments on a pull request through the GitKraken MCP Server, given its `pull_request_id`, `repository_name`, and `repository_organization`. The tool is read-only and works with GitHub, GitLab, Bitbucket, Azure DevOps, and Azure DevOps Server.
 
 Use this tool when you want to:
 

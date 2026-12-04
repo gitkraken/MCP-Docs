@@ -1,6 +1,8 @@
 ---
-title: "git_push"
-description: "Update remote refs along with associated objects (git push)."
+title: "git_push Tool in the GitKraken MCP Server"
+description: "The git_push tool in the GitKraken MCP Server pushes local commits to a remote by updating remote refs and their associated objects."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "The git_push tool in the GitKraken MCP Server pushes local commits to a remote by updating remote refs and their associated objects."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 110
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "The git_push tool in the GitKraken MCP Server pushes local commits to a remote by updating remote refs and their associated objects."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Update remote refs along with associated objects (`git push`).
+In the GitKraken MCP Server, `git_push` updates remote refs along with associated objects (`git push`) for the repository at `directory`.
 
 Use this tool when you want to:
 

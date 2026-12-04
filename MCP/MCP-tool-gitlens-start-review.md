@@ -1,6 +1,8 @@
 ---
-title: "gitlens_start_review"
-description: "Gets PR details, opens a new worktree and window, opens the diff view, and starts an agent on review."
+title: "gitlens_start_review Tool in the GitKraken MCP Server"
+description: "The gitlens_start_review tool in GitKraken MCP opens a pull request in a new worktree and window, shows the diff, and starts an agent on the review."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "The gitlens_start_review tool in GitKraken MCP opens a pull request in a new worktree and window, shows the diff, and starts an agent on the review."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 20
     nav_parent: "mcp-tools-gitlens"
     page_type: "content"
+    rank_math_description: "The gitlens_start_review tool in GitKraken MCP opens a pull request in a new worktree and window, shows the diff, and starts an agent on the review."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Gets PR details, opens a new worktree and window, opens the diff view, and starts an agent on review.
+The `gitlens_start_review` tool in the GitKraken MCP Server takes a pull request URL, gets the PR details, opens a new worktree and window, opens the diff view, and starts an agent on the review. Pass `instructions` only when the user asked for a specific review focus.
 
 Use this tool when you want to:
 

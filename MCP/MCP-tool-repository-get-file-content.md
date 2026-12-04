@@ -1,6 +1,8 @@
 ---
-title: "repository_get_file_content"
-description: "Get file content from a repository."
+title: "repository_get_file_content Tool in the GitKraken MCP Server"
+description: "Fetch a file at a branch, tag, or commit SHA from a GitHub, GitLab, Bitbucket, or Azure DevOps repository with GitKraken MCP's repository_get_file_content."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Fetch a file at a branch, tag, or commit SHA from a GitHub, GitLab, Bitbucket, or Azure DevOps repository with GitKraken MCP's repository_get_file_content."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 10
     nav_parent: "mcp-tools-repository"
     page_type: "content"
+    rank_math_description: "Fetch a file at a branch, tag, or commit SHA from a GitHub, GitLab, Bitbucket, or Azure DevOps repository with GitKraken MCP's repository_get_file_content."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Get file content from a repository.
+`repository_get_file_content` in the GitKraken MCP Server gets the content of a file from a repository on GitHub, GitLab, Bitbucket, Azure DevOps, or Azure DevOps Server, at the branch, tag, or commit SHA set in `ref`.
 
 Use this tool when you want to:
 

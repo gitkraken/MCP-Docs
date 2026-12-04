@@ -1,6 +1,8 @@
 ---
-title: "git_fetch"
-description: "Download objects and refs from another repository (git fetch)."
+title: "git_fetch Tool in the GitKraken MCP Server"
+description: "An agent can download objects and refs from another repository with git_fetch, a GitKraken MCP Server tool that runs git fetch in a given directory."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "An agent can download objects and refs from another repository with git_fetch, a GitKraken MCP Server tool that runs git fetch in a given directory."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 70
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "An agent can download objects and refs from another repository with git_fetch, a GitKraken MCP Server tool that runs git fetch in a given directory."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Download objects and refs from another repository (git fetch).
+Through the GitKraken MCP Server, `git_fetch` downloads objects and refs from another repository (`git fetch`) into the repository at `directory`.
 
 <!-- generated:tool:start -->
 

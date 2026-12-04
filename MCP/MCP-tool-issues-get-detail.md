@@ -1,6 +1,8 @@
 ---
-title: "issues_get_detail"
-description: "Retrieve detailed information about a specific issue by its unique ID."
+title: "issues_get_detail Tool in the GitKraken MCP Server"
+description: "Look up one issue by number, Jira key, or Linear ID and get its details with issues_get_detail, a read-only GitKraken MCP Server tool."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Look up one issue by number, Jira key, or Linear ID and get its details with issues_get_detail, a read-only GitKraken MCP Server tool."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 40
     nav_parent: "mcp-tools-issues"
     page_type: "content"
+    rank_math_description: "Look up one issue by number, Jira key, or Linear ID and get its details with issues_get_detail, a read-only GitKraken MCP Server tool."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Retrieve detailed information about a specific issue by its unique ID.
+Agents call `issues_get_detail` in the GitKraken MCP Server to retrieve detailed information about one issue by its number or ID, such as `#123` on GitHub or GitLab, `PROJ-123` in Jira, or a Linear UUID.
 
 Use this tool when you want to:
 

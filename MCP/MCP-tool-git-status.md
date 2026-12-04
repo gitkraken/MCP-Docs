@@ -1,6 +1,8 @@
 ---
-title: "git_status"
-description: "Show the working tree status (git status)."
+title: "git_status Tool in the GitKraken MCP Server"
+description: "Check a repository's working tree status from an agent with git_status in GitKraken MCP, which also opens a status UI in clients with MCP Apps support."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Check a repository's working tree status from an agent with git_status in GitKraken MCP, which also opens a status UI in clients with MCP Apps support."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 140
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "Check a repository's working tree status from an agent with git_status in GitKraken MCP, which also opens a status UI in clients with MCP Apps support."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Show the working tree status (`git status`).
+`git_status` shows the working tree status (`git status`) of a repository through the GitKraken MCP Server and opens it as a UI in clients that support MCP Apps. The tool is read-only.
 
 Use this tool when you want to:
 

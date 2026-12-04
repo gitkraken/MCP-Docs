@@ -1,6 +1,8 @@
 ---
-title: "gitkraken_workspace_list"
-description: "Lists all GitKraken workspaces."
+title: "gitkraken_workspace_list Tool in the GitKraken MCP Server"
+description: "gitkraken_workspace_list is a read-only GitKraken MCP Server tool that lists all GitKraken workspaces and takes no parameters."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "gitkraken_workspace_list is a read-only GitKraken MCP Server tool that lists all GitKraken workspaces and takes no parameters."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 10
     nav_parent: "mcp-tools-gitkraken"
     page_type: "content"
+    rank_math_description: "gitkraken_workspace_list is a read-only GitKraken MCP Server tool that lists all GitKraken workspaces and takes no parameters."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Lists all GitKraken workspaces.
+When an agent calls `gitkraken_workspace_list`, the GitKraken MCP Server lists all GitKraken workspaces. The tool takes no parameters and is read-only.
 
 Use this tool when you want to:
 

@@ -1,6 +1,8 @@
 ---
-title: "issues_assigned_to_me"
-description: "Fetch all issues assigned to the current user."
+title: "issues_assigned_to_me Tool in the GitKraken MCP Server"
+description: "issues_assigned_to_me lists your issues from GitHub, GitLab, Jira, Azure DevOps, Linear, or Trello through GitKraken MCP, with filters and paging."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "issues_assigned_to_me lists your issues from GitHub, GitLab, Jira, Azure DevOps, Linear, or Trello through GitKraken MCP, with filters and paging."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 20
     nav_parent: "mcp-tools-issues"
     page_type: "content"
+    rank_math_description: "issues_assigned_to_me lists your issues from GitHub, GitLab, Jira, Azure DevOps, Linear, or Trello through GitKraken MCP, with filters and paging."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Fetch all issues assigned to the current user.
+In the GitKraken MCP Server, `issues_assigned_to_me` fetches the issues assigned to the current user from one issue provider, one page at a time. Set `fields` to keep only the fields you need, since returning every field on a large list can overflow the context window.
 
 Use this tool when you want to:
 

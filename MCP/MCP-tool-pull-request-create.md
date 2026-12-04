@@ -1,6 +1,8 @@
 ---
-title: "pull_request_create"
-description: "Create a new pull request"
+title: "pull_request_create Tool in the GitKraken MCP Server"
+description: "pull_request_create opens a pull request, or a draft, from one branch into another on GitHub, GitLab, Bitbucket, or Azure DevOps through GitKraken MCP."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "pull_request_create opens a pull request, or a draft, from one branch into another on GitHub, GitLab, Bitbucket, or Azure DevOps through GitKraken MCP."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 20
     nav_parent: "mcp-tools-pull-requests"
     page_type: "content"
+    rank_math_description: "pull_request_create opens a pull request, or a draft, from one branch into another on GitHub, GitLab, Bitbucket, or Azure DevOps through GitKraken MCP."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Create a new pull request
+From the GitKraken MCP Server, `pull_request_create` creates a new pull request that merges a source branch into a target branch on GitHub, GitLab, Bitbucket, Azure DevOps, or Azure DevOps Server. Set `is_draft` to create it as a draft, or `assign_to_me` to assign it to you where the provider supports that.
 
 <!-- generated:tool:start -->
 

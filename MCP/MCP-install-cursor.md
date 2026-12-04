@@ -1,6 +1,8 @@
 ---
 title: "Set Up the GitKraken MCP Server in Cursor"
 description: "Install and configure the GitKraken MCP Server in Cursor, through the GitLens command palette or a manual JSON config."
+post_date: "2026-11-10 21:33:17"
+post_excerpt: "Install and configure the GitKraken MCP Server in Cursor, through the GitLens command palette or a manual JSON config."
 product: "GitKraken MCP Server"
 feature: "Getting Started"
 content_type: "install"
@@ -22,9 +24,12 @@ custom_fields:
     page_type: "content"
     home_group: "clients"
     home_order: 60
+    rank_math_description: "Install and configure the GitKraken MCP Server in Cursor, through the GitLens command palette or a manual JSON config."
 ---
 
 <kbd>Last updated: March 2026</kbd>
+
+If GitLens is installed in Cursor, the **GitLens: Install GitKraken MCP Server** command sets up the GitKraken MCP Server for you. You can also add it by hand as a `gitkraken` entry in Cursor's MCP JSON config, from **View: Open MCP Settings**.
 
 > **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 

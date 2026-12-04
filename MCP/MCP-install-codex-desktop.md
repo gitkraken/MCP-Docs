@@ -1,6 +1,8 @@
 ---
 title: "Set Up the GitKraken MCP Server in Codex Desktop"
-description: "Install and configure the GitKraken MCP Server in Codex Desktop using the GitKraken CLI."
+description: "In Codex Desktop, add the GitKraken MCP Server as a STDIO server in the MCP Servers tab of Settings, with gk as the command and mcp as the argument."
+post_date: "2026-11-10 21:33:17"
+post_excerpt: "In Codex Desktop, add the GitKraken MCP Server as a STDIO server in the MCP Servers tab of Settings, with gk as the command and mcp as the argument."
 product: "GitKraken MCP Server"
 feature: "Getting Started"
 content_type: "install"
@@ -22,9 +24,12 @@ custom_fields:
     page_type: "content"
     home_group: "clients"
     home_order: 30
+    rank_math_description: "In Codex Desktop, add the GitKraken MCP Server as a STDIO server in the MCP Servers tab of Settings, with gk as the command and mcp as the argument."
 ---
 
 <kbd>Last updated: March 2026</kbd>
+
+The GitKraken MCP Server is added to Codex Desktop as a STDIO server from the **MCP Servers** tab in **Settings**, with `gk` as the command and `mcp` as the argument.
 
 > **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 

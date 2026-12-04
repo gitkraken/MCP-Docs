@@ -1,6 +1,8 @@
 ---
 title: "Set Up the GitKraken MCP Server in Kiro"
-description: "Install and configure the GitKraken MCP Server in Kiro using the GitKraken CLI."
+description: "Add a gitkraken entry below the default uvx entry in Kiro's user mcp.json to set up the GitKraken MCP Server."
+post_date: "2026-11-10 21:33:17"
+post_excerpt: "Add a gitkraken entry below the default uvx entry in Kiro's user mcp.json to set up the GitKraken MCP Server."
 product: "GitKraken MCP Server"
 feature: "Getting Started"
 content_type: "install"
@@ -22,13 +24,16 @@ custom_fields:
     page_type: "content"
     home_group: "clients"
     home_order: 90
+    rank_math_description: "Add a gitkraken entry below the default uvx entry in Kiro's user mcp.json to set up the GitKraken MCP Server."
 ---
 
 <kbd>Last updated: March 2026</kbd>
 
+The GitKraken MCP Server goes into Kiro as a `gitkraken` entry in the user `mcp.json`, below the default **uvx** entry. You open that file with **Open MCP Config** in the MCP panel of the Kiro chat window, then **User Config**.
+
 > **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 
-To add MCP to the **Kiro Agentic IDE**:
+To add the GitKraken MCP Server to the **Kiro Agentic IDE**:
 
 1. Click the Kiro icon in the left panel. 
 

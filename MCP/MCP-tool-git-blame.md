@@ -1,6 +1,8 @@
 ---
-title: "git_blame"
-description: "Show what revision and author last modified each line of a file (git blame <file>)."
+title: "git_blame Tool in the GitKraken MCP Server"
+description: "Find out who last changed each line of a file with git_blame, which runs git blame through the GitKraken MCP Server without changing the repository."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Find out who last changed each line of a file with git_blame, which runs git blame through the GitKraken MCP Server without changing the repository."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 20
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "Find out who last changed each line of a file with git_blame, which runs git blame through the GitKraken MCP Server without changing the repository."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Show what revision and author last modified each line of a file (`git blame <file>`).
+`git_blame` is a read-only tool in the GitKraken MCP Server that shows which revision and author last modified each line of a file (`git blame <file>`).
 
 Use this tool when you want to:
 

@@ -1,6 +1,8 @@
 ---
 title: "Set Up the GitKraken MCP Server in Gemini CLI"
-description: "Install and configure the GitKraken MCP Server in Gemini CLI using the GitKraken CLI."
+description: "Gemini CLI adds the GitKraken MCP Server with one command, gemini mcp add -t stdio gitkraken gk mcp, and lists it with gemini mcp list."
+post_date: "2026-11-10 21:33:17"
+post_excerpt: "Gemini CLI adds the GitKraken MCP Server with one command, gemini mcp add -t stdio gitkraken gk mcp, and lists it with gemini mcp list."
 product: "GitKraken MCP Server"
 feature: "Getting Started"
 content_type: "install"
@@ -22,9 +24,12 @@ custom_fields:
     page_type: "content"
     home_group: "clients"
     home_order: 40
+    rank_math_description: "Gemini CLI adds the GitKraken MCP Server with one command, gemini mcp add -t stdio gitkraken gk mcp, and lists it with gemini mcp list."
 ---
 
 <kbd>Last updated: March 2026</kbd>
+
+Run `gemini mcp add -t stdio gitkraken gk mcp` in Gemini CLI to add the GitKraken MCP Server, then `gemini mcp list` to check that it installed correctly.
 
 > **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 

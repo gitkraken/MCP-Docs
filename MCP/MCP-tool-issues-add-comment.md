@@ -1,6 +1,8 @@
 ---
-title: "issues_add_comment"
-description: "Add a comment to an issue."
+title: "issues_add_comment Tool in the GitKraken MCP Server"
+description: "Comment on a GitHub, GitLab, Jira, Azure DevOps, Linear, or Trello issue with issues_add_comment, a GitKraken MCP Server tool."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Comment on a GitHub, GitLab, Jira, Azure DevOps, Linear, or Trello issue with issues_add_comment, a GitKraken MCP Server tool."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 10
     nav_parent: "mcp-tools-issues"
     page_type: "content"
+    rank_math_description: "Comment on a GitHub, GitLab, Jira, Azure DevOps, Linear, or Trello issue with issues_add_comment, a GitKraken MCP Server tool."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Add a comment to an issue.
+`issues_add_comment` adds a comment to an issue in GitHub, GitLab, Jira, Azure DevOps, Azure DevOps Server, Linear, or Trello through the GitKraken MCP Server. The comment is Markdown, converted to Jira's format for Jira; Azure DevOps expects HTML.
 
 Use this tool when you want to:
 

@@ -1,6 +1,8 @@
 ---
-title: "MCP Apps Tools (App-Only)"
-description: "MCP Apps Tools (App-Only) in the GitKraken MCP Server: Tools that only GitKraken MCP Apps call, to run the app interface."
+title: "MCP Apps Tools in the GitKraken MCP Server"
+description: "app_tool_box and app_update_user_preferences are app-only GitKraken MCP Server tools that GitKraken MCP Apps call; agents must not call them."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "app_tool_box and app_update_user_preferences are app-only GitKraken MCP Server tools that GitKraken MCP Apps call; agents must not call them."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "overview"
@@ -23,10 +25,11 @@ custom_fields:
     card_icon: "apps"
     card_color: "purple"
     card_description: "Helpers that GitKraken MCP Apps call; agents must not call them"
+    rank_math_description: "app_tool_box and app_update_user_preferences are app-only GitKraken MCP Server tools that GitKraken MCP Apps call; agents must not call them."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Tools that only GitKraken MCP Apps call, to run the app interface. They are listed for reference: agents must not call them. See [GitKraken MCP Apps](/mcp/mcp-apps/).
+Only GitKraken MCP Apps call the MCP Apps tools in the GitKraken MCP Server, which run the app interface. They are listed for reference: agents must not call them. See [GitKraken MCP Apps](/mcp/mcp-apps/).
 
 ---

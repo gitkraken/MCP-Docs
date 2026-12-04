@@ -1,6 +1,8 @@
 ---
-title: "Git Tools"
-description: "Git Tools in the GitKraken MCP Server: Stage files, commit, view blame, manage branches, checkout, log or diff, push, stash, check status, and manage worktrees."
+title: "Git Tools in the GitKraken MCP Server"
+description: "Stage, commit, branch, stash, fetch, pull, and push through the GitKraken MCP Server's Git tools, which also show the commit graph and conflict resolution UI."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Stage, commit, branch, stash, fetch, pull, and push through the GitKraken MCP Server's Git tools, which also show the commit graph and conflict resolution UI."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "overview"
@@ -25,10 +27,11 @@ custom_fields:
     card_description: "Status, staging and commits, branches, history, remotes, stashes, worktrees and conflict resolution"
     home_group: "tools"
     home_order: 10
+    rank_math_description: "Stage, commit, branch, stash, fetch, pull, and push through the GitKraken MCP Server's Git tools, which also show the commit graph and conflict resolution UI."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Stage files, commit, view blame, manage branches, checkout, log or diff, fetch, pull, push, stash, check status, manage worktrees, and show the commit graph, the commit composer and the conflict resolution UI. Available on all plans; private remote operations require **Pro or higher**.
+The Git tools in the GitKraken MCP Server cover status, staging and commits, branches, history, remotes, stashes, and worktrees, and some show the commit graph, the commit composer, or the conflict resolution UI. They are available on all plans; private remote operations require **Pro or higher**.
 
 ---

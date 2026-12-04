@@ -1,6 +1,8 @@
 ---
-title: "git_stash"
-description: "Stash the changes in a dirty working directory (git stash)."
+title: "git_stash Tool in the GitKraken MCP Server"
+description: "git_stash in the GitKraken MCP Server saves work in progress without a commit, and can include untracked files, stash only staged changes, or name the stash."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "git_stash in the GitKraken MCP Server saves work in progress without a commit, and can include untracked files, stash only staged changes, or name the stash."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 130
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "git_stash in the GitKraken MCP Server saves work in progress without a commit, and can include untracked files, stash only staged changes, or name the stash."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Stash the changes in a dirty working directory (`git stash`).
+`git_stash` stashes the changes in a dirty working directory (`git stash`) through the GitKraken MCP Server. You can include untracked files, stash only staged changes, or give the stash a name.
 
 Use this tool when you want to:
 

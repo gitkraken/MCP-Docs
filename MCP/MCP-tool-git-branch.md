@@ -1,6 +1,8 @@
 ---
-title: "git_branch"
-description: "List or create branches (git branch)."
+title: "git_branch Tool in the GitKraken MCP Server"
+description: "The git_branch tool lets an agent list the branches in a repository, or create a new one, through the GitKraken MCP Server."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "The git_branch tool lets an agent list the branches in a repository, or create a new one, through the GitKraken MCP Server."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 30
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "The git_branch tool lets an agent list the branches in a repository, or create a new one, through the GitKraken MCP Server."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-List or create branches (`git branch`).
+The `git_branch` tool in the GitKraken MCP Server lists or creates branches (`git branch`), depending on whether `action` is `list` or `create`.
 
 Use this tool when you want to:
 

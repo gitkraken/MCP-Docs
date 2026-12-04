@@ -1,6 +1,8 @@
 ---
 title: "Set Up the GitKraken MCP Server in Claude Code"
-description: "Install and configure the GitKraken MCP Server in Claude Code using the GitKraken CLI."
+description: "Run claude mcp add -t stdio gitkraken gk mcp to add the GitKraken MCP Server to Claude Code, then check it with claude mcp list."
+post_date: "2026-11-10 21:33:17"
+post_excerpt: "Run claude mcp add -t stdio gitkraken gk mcp to add the GitKraken MCP Server to Claude Code, then check it with claude mcp list."
 product: "GitKraken MCP Server"
 feature: "Getting Started"
 content_type: "install"
@@ -22,9 +24,12 @@ custom_fields:
     page_type: "content"
     home_group: "clients"
     home_order: 10
+    rank_math_description: "Run claude mcp add -t stdio gitkraken gk mcp to add the GitKraken MCP Server to Claude Code, then check it with claude mcp list."
 ---
 
 <kbd>Last updated: March 2026</kbd>
+
+You add the GitKraken MCP Server to Claude Code with `claude mcp add -t stdio gitkraken gk mcp`, and `claude mcp list` then confirms it installed correctly.
 
 > **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 

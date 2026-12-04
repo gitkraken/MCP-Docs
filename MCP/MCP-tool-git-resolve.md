@@ -1,6 +1,8 @@
 ---
-title: "git_resolve"
-description: "Show the conflict resolution UI for a repository, will open a UI if client supports it."
+title: "git_resolve Tool in the GitKraken MCP Server"
+description: "git_resolve opens the GitKraken MCP Server's conflict resolution UI for a repository, with optional guidance for its AI conflict resolution flow."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "git_resolve opens the GitKraken MCP Server's conflict resolution UI for a repository, with optional guidance for its AI conflict resolution flow."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 120
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "git_resolve opens the GitKraken MCP Server's conflict resolution UI for a repository, with optional guidance for its AI conflict resolution flow."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Show the conflict resolution UI for a repository, will open a UI if client supports it.
+The GitKraken MCP Server's `git_resolve` tool shows the conflict resolution UI for a repository and opens it in clients that support MCP Apps. An optional `instructions` parameter passes guidance to the AI conflict resolution flow.
 
 <!-- generated:tool:start -->
 

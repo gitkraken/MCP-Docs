@@ -1,6 +1,8 @@
 ---
 title: Getting Started with the GitKraken MCP Server
-description: Learn how to install the GitKraken MCP Server in GitLens, VS Code, and other supported editors.
+description: "Install the GitKraken MCP Server with GitLens 17.5 or later in VS Code-based IDEs, or set it up with the GitKraken CLI in Claude Code, Kiro, and other clients."
+post_date: "2025-09-11 20:06:04"
+post_excerpt: "Install the GitKraken MCP Server with GitLens 17.5 or later in VS Code-based IDEs, or set it up with the GitKraken CLI in Claude Code, Kiro, and other clients."
 product: "GitKraken MCP Server"
 feature: "Getting Started"
 content_type: "install"
@@ -21,6 +23,7 @@ custom_fields:
     nav_parent: ""
     page_type: "main-index"
     anchor_map: ["claude-code|mcp-install-claude-code", "openai-codex-cli|mcp-install-codex-cli", "codex-desktop|mcp-install-codex-desktop", "gemini-cli|mcp-install-gemini-cli", "vs-code|mcp-install-vscode", "cursor|mcp-install-cursor", "claude-desktop|mcp-install-claude-desktop", "amazon-q-developer|mcp-install-amazon-q-developer", "kiro-ide|mcp-install-kiro", "jetbrains-intellij|mcp-install-jetbrains-intellij", "google-antigravity|mcp-install-antigravity"]
+    rank_math_description: "Install the GitKraken MCP Server with GitLens 17.5 or later in VS Code-based IDEs, or set it up with the GitKraken CLI in Claude Code, Kiro, and other clients."
 ---
 
 <kbd>Last updated: March 2026</kbd>
@@ -60,7 +63,7 @@ The fastest way to install the GitKraken MCP Server is through GitLens in VS Cod
 | Codex Desktop | CLI (manual JSON) | gk CLI authenticated |
 | Gemini CLI | CLI (manual JSON) | gk CLI authenticated |
 
-Once updated, see [Verify installation](#verify-installation) below to confirm the server is active.
+Once updated, see [Verify installation](#verify-installation) to confirm the server is active.
 
 To use the GitKraken CLI instead, authenticate first:
 
