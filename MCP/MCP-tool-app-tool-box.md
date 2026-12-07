@@ -1,6 +1,8 @@
 ---
-title: "app_tool_box"
-description: "Internal helper for GitKraken MCP apps. App-only — agents must not call this tool."
+title: "app_tool_box Tool in the GitKraken MCP Server"
+description: "GitKraken MCP Apps call app_tool_box on the GitKraken MCP Server to run app helper actions; agents must not call this app-only tool."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "GitKraken MCP Apps call app_tool_box on the GitKraken MCP Server to run app helper actions; agents must not call this app-only tool."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 10
     nav_parent: "mcp-tools-mcp-apps"
     page_type: "content"
+    rank_math_description: "GitKraken MCP Apps call app_tool_box on the GitKraken MCP Server to run app helper actions; agents must not call this app-only tool."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Internal helper for GitKraken MCP apps. App-only — agents must not call this tool.
+`app_tool_box` is an internal helper in the GitKraken MCP Server that GitKraken MCP Apps call to run app actions, chosen with the `action` parameter. It is app-only, and agents must not call this tool.
 
 <!-- generated:tool:start -->
 

@@ -1,6 +1,8 @@
 ---
-title: "Issues Tools"
-description: "Issues Tools in the GitKraken MCP Server: Add comments, fetch assigned issues, retrieve issue details."
+title: "Issues Tools in the GitKraken MCP Server"
+description: "Create, read, and comment on GitHub, GitLab, Jira, and Azure DevOps issues from an agent with the GitKraken MCP Server's Issues tools."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Create, read, and comment on GitHub, GitLab, Jira, and Azure DevOps issues from an agent with the GitKraken MCP Server's Issues tools."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "overview"
@@ -25,10 +27,11 @@ custom_fields:
     card_description: "Find, read, create and comment on issues"
     home_group: "tools"
     home_order: 40
+    rank_math_description: "Create, read, and comment on GitHub, GitLab, Jira, and Azure DevOps issues from an agent with the GitKraken MCP Server's Issues tools."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Create issues, add comments, fetch assigned issues, retrieve issue details. Requires **Pro or higher** for cloud issue trackers (GitHub Issues, GitLab, Jira Cloud); **Advanced or higher** for enterprise trackers (Jira Data Center, Azure DevOps Server).
+Agents use the Issues tools in the GitKraken MCP Server to create issues, add comments, fetch assigned issues, and retrieve issue details. Cloud issue trackers (GitHub Issues, GitLab, Jira Cloud) require **Pro or higher**; enterprise trackers (Jira Data Center, Azure DevOps Server) require **Advanced or higher**.
 
 ---

@@ -1,6 +1,8 @@
 ---
-title: "Repository Tools"
-description: "Repository Tools in the GitKraken MCP Server: Get file content. Available on all plans for public repos; Pro or higher for private repos."
+title: "Repository Tools in the GitKraken MCP Server"
+description: "Agents read file content from public repos on any plan, and from private repos on Pro or higher, with the GitKraken MCP Server's Repository tool."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Agents read file content from public repos on any plan, and from private repos on Pro or higher, with the GitKraken MCP Server's Repository tool."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "overview"
@@ -25,10 +27,11 @@ custom_fields:
     card_description: "Get file content from a repository"
     home_group: "tools"
     home_order: 60
+    rank_math_description: "Agents read file content from public repos on any plan, and from private repos on Pro or higher, with the GitKraken MCP Server's Repository tool."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Get file content. Available on all plans for public repos; **Pro or higher** for private repos.
+`repository_get_file_content`, the Repository tool in the GitKraken MCP Server, gets file content from a repository. It works on all plans for public repos and needs **Pro or higher** for private repos.
 
 ---

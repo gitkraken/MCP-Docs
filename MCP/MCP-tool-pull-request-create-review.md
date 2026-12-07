@@ -1,6 +1,8 @@
 ---
-title: "pull_request_create_review"
-description: "Create a review for a pull request."
+title: "pull_request_create_review Tool in the GitKraken MCP Server"
+description: "pull_request_create_review in GitKraken MCP posts a review comment on a GitHub, GitLab, Bitbucket, or Azure DevOps pull request and can approve it."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "pull_request_create_review in GitKraken MCP posts a review comment on a GitHub, GitLab, Bitbucket, or Azure DevOps pull request and can approve it."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 30
     nav_parent: "mcp-tools-pull-requests"
     page_type: "content"
+    rank_math_description: "pull_request_create_review in GitKraken MCP posts a review comment on a GitHub, GitLab, Bitbucket, or Azure DevOps pull request and can approve it."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Create a review for a pull request.
+With `pull_request_create_review`, the GitKraken MCP Server posts a review on a pull request in GitHub, GitLab, Bitbucket, Azure DevOps, or Azure DevOps Server, using the comment you pass in `review`. Set `approve` to true to approve the pull request as well.
 
 Use this tool when you want to:
 

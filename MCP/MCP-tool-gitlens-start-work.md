@@ -1,6 +1,8 @@
 ---
-title: "gitlens_start_work"
-description: "Gets issue details, opens a new worktree and window, and starts an agent on work."
+title: "gitlens_start_work Tool in the GitKraken MCP Server"
+description: "Given an issue URL, gitlens_start_work in GitKraken MCP creates a branch and worktree, opens a new window, and starts an agent on the issue."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Given an issue URL, gitlens_start_work in GitKraken MCP creates a branch and worktree, opens a new window, and starts an agent on the issue."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 30
     nav_parent: "mcp-tools-gitlens"
     page_type: "content"
+    rank_math_description: "Given an issue URL, gitlens_start_work in GitKraken MCP creates a branch and worktree, opens a new window, and starts an agent on the issue."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Gets issue details, opens a new worktree and window, and starts an agent on work.
+Starting from an issue URL, `gitlens_start_work` in the GitKraken MCP Server gets the issue details, creates a branch and a new worktree, opens it in a new window, and starts an agent working on the issue.
 
 Use this tool when you want to:
 

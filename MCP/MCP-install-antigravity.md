@@ -1,6 +1,8 @@
 ---
 title: "Set Up the GitKraken MCP Server in Google Antigravity"
-description: "Install and configure the GitKraken MCP Server in Google Antigravity using the GitKraken CLI."
+description: "In Google Antigravity, paste a gitkraken entry into the raw MCP config from Manage MCP Servers to add the GitKraken MCP Server."
+post_date: "2026-11-10 21:33:17"
+post_excerpt: "In Google Antigravity, paste a gitkraken entry into the raw MCP config from Manage MCP Servers to add the GitKraken MCP Server."
 product: "GitKraken MCP Server"
 feature: "Getting Started"
 content_type: "install"
@@ -22,9 +24,12 @@ custom_fields:
     page_type: "content"
     home_group: "clients"
     home_order: 110
+    rank_math_description: "In Google Antigravity, paste a gitkraken entry into the raw MCP config from Manage MCP Servers to add the GitKraken MCP Server."
 ---
 
 <kbd>Last updated: March 2026</kbd>
+
+In Google Antigravity, add the GitKraken MCP Server by pasting a `gitkraken` entry into the raw MCP config from **Manage MCP Servers** in the agent pane. Then check that the GitKraken MCP tools are enabled.
 
 > **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 

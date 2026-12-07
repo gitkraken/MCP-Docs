@@ -1,6 +1,8 @@
 ---
-title: "GitKraken Tools"
-description: "GitKraken Tools in the GitKraken MCP Server: List workspaces. Available on all plans."
+title: "GitKraken Tools in the GitKraken MCP Server"
+description: "The GitKraken MCP Server lists your GitKraken workspaces with one tool, gitkraken_workspace_list, available on all plans."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "The GitKraken MCP Server lists your GitKraken workspaces with one tool, gitkraken_workspace_list, available on all plans."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "overview"
@@ -25,10 +27,11 @@ custom_fields:
     card_description: "List your GitKraken workspaces"
     home_group: "tools"
     home_order: 20
+    rank_math_description: "The GitKraken MCP Server lists your GitKraken workspaces with one tool, gitkraken_workspace_list, available on all plans."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-List workspaces. Available on all plans.
+Your GitKraken workspaces are listed through `gitkraken_workspace_list`, the GitKraken tool in the GitKraken MCP Server. It is available on all plans.
 
 ---

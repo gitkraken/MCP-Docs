@@ -1,6 +1,8 @@
 ---
-title: "git_commit_composer"
-description: "Show the commit composer for a repository, will open a UI if client supports it."
+title: "git_commit_composer Tool in the GitKraken MCP Server"
+description: "git_commit_composer opens the GitKraken MCP Server's AI commit composer, which groups a repository's changes by area, commit type, or your own instructions."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "git_commit_composer opens the GitKraken MCP Server's AI commit composer, which groups a repository's changes by area, commit type, or your own instructions."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 60
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "git_commit_composer opens the GitKraken MCP Server's AI commit composer, which groups a repository's changes by area, commit type, or your own instructions."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Show the commit composer for a repository, will open a UI if client supports it.
+The `git_commit_composer` tool in the GitKraken MCP Server shows the AI commit composer for a repository and opens it as a UI in clients that support MCP Apps. The `direction` parameter sets its initial grouping preset: `auto`, `area`, `type`, or `custom`.
 
 <!-- generated:tool:start -->
 

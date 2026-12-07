@@ -1,6 +1,8 @@
 ---
 title: "Set Up the GitKraken MCP Server in JetBrains IntelliJ"
-description: "Install and configure the GitKraken MCP Server in JetBrains IntelliJ using the GitKraken CLI."
+description: "JetBrains IntelliJ users with JetBrains AI Assistant add the GitKraken MCP Server as JSON in the Model Context Protocol (MCP) settings."
+post_date: "2026-11-10 21:33:17"
+post_excerpt: "JetBrains IntelliJ users with JetBrains AI Assistant add the GitKraken MCP Server as JSON in the Model Context Protocol (MCP) settings."
 product: "GitKraken MCP Server"
 feature: "Getting Started"
 content_type: "install"
@@ -22,9 +24,12 @@ custom_fields:
     page_type: "content"
     home_group: "clients"
     home_order: 100
+    rank_math_description: "JetBrains IntelliJ users with JetBrains AI Assistant add the GitKraken MCP Server as JSON in the Model Context Protocol (MCP) settings."
 ---
 
 <kbd>Last updated: March 2026</kbd>
+
+In JetBrains IntelliJ, the GitKraken MCP Server is added through JetBrains AI Assistant, as a JSON configuration under **Settings > Tools > AI Assistant > Model Context Protocol (MCP)**.
 
 > **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 

@@ -1,6 +1,8 @@
 ---
-title: "git_commit"
-description: "Record changes to the repository (git commit -m <message> [files...])."
+title: "git_commit Tool in the GitKraken MCP Server"
+description: "Commit staged changes, or only the files you list, with a message and an optional body using the git_commit tool in the GitKraken MCP Server."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Commit staged changes, or only the files you list, with a message and an optional body using the git_commit tool in the GitKraken MCP Server."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 50
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "Commit staged changes, or only the files you list, with a message and an optional body using the git_commit tool in the GitKraken MCP Server."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Record changes to the repository (git commit -m <message> [files...]).
+In the GitKraken MCP Server, `git_commit` records changes to the repository (`git commit -m <message> [files...]`) with the `message` you pass and an optional `description` for the body. If you omit `files`, all staged changes are committed.
 
 <!-- generated:tool:start -->
 

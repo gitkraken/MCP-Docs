@@ -1,6 +1,8 @@
 ---
-title: "git_graph"
-description: "Show the commit graph for a repository (git log --graph), will open a UI if client supports it."
+title: "git_graph Tool in the GitKraken MCP Server"
+description: "View a repository's commit graph with git_graph, a read-only GitKraken MCP Server tool that opens a graph UI in clients with MCP Apps support."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "View a repository's commit graph with git_graph, a read-only GitKraken MCP Server tool that opens a graph UI in clients with MCP Apps support."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 80
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "View a repository's commit graph with git_graph, a read-only GitKraken MCP Server tool that opens a graph UI in clients with MCP Apps support."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Show the commit graph for a repository (git log --graph), will open a UI if client supports it.
+The GitKraken MCP Server's `git_graph` tool shows the commit graph for a repository (`git log --graph`) and opens it as a UI in clients that support MCP Apps. It is read-only and takes only the working directory.
 
 <!-- generated:tool:start -->
 

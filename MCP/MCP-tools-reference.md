@@ -1,6 +1,8 @@
 ---
-title: Tools Reference
-description: List of Tools accessible to AI/LLMs via the MCP tools/list command
+title: GitKraken MCP Server Tools Reference
+description: "Look up each GitKraken MCP Server tool that agents get from tools/list, whether it is read-only, and the plan its category requires."
+post_date: "2025-09-11 20:06:04"
+post_excerpt: "Look up each GitKraken MCP Server tool that agents get from tools/list, whether it is read-only, and the plan its category requires."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -23,13 +25,12 @@ custom_fields:
     card_icon: "tool"
     card_color: "purple"
     card_description: "Every tool the GitKraken MCP Server exposes, by category"
+    rank_math_description: "Look up each GitKraken MCP Server tool that agents get from tools/list, whether it is read-only, and the plan its category requires."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Tools are a fundamental part of the MCP ecosystem. They are the building blocks of the **GitKraken MCP Server** and allow you to interact with git and the integrations you have set up such as GitHub, GitLab, Jira, and Azure DevOps.
-
-You can enable/disable them specifically within your chosen AI IDE/Agent. This list will change over time as we add more tools and consolidate the existing ones.
+Each tool in the **GitKraken MCP Server** lets an agent work with Git or with an integration you have set up, such as GitHub, GitLab, Jira, or Azure DevOps.
 
 ***
 

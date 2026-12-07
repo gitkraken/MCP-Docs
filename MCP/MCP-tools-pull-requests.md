@@ -1,6 +1,8 @@
 ---
-title: "Pull Requests Tools"
-description: "Pull Requests Tools in the GitKraken MCP Server: Find assigned PRs, create reviews, retrieve comments, retrieve PR details. Requires Pro or higher."
+title: "Pull Requests Tools in the GitKraken MCP Server"
+description: "With a Pro or higher plan, agents can create, find, review, and read pull requests through the Pull Requests tools in the GitKraken MCP Server."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "With a Pro or higher plan, agents can create, find, review, and read pull requests through the Pull Requests tools in the GitKraken MCP Server."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "overview"
@@ -25,10 +27,11 @@ custom_fields:
     card_description: "Find, read, create and review pull requests"
     home_group: "tools"
     home_order: 50
+    rank_math_description: "With a Pro or higher plan, agents can create, find, review, and read pull requests through the Pull Requests tools in the GitKraken MCP Server."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Create PRs, find assigned PRs, create reviews, retrieve comments, retrieve PR details. Requires **Pro or higher**.
+In the GitKraken MCP Server, the Pull Requests tools create PRs and reviews, find PRs assigned to you, and retrieve PR comments and details. They require **Pro or higher**.
 
 ---

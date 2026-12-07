@@ -1,6 +1,8 @@
 ---
 title: "Set Up the GitKraken MCP Server in OpenAI Codex CLI"
-description: "Install and configure the GitKraken MCP Server in OpenAI Codex CLI using the GitKraken CLI."
+description: "Add the GitKraken MCP Server to OpenAI Codex CLI with codex mcp add, once the GitKraken CLI is installed and signed in with gk auth login."
+post_date: "2026-11-10 21:33:17"
+post_excerpt: "Add the GitKraken MCP Server to OpenAI Codex CLI with codex mcp add, once the GitKraken CLI is installed and signed in with gk auth login."
 product: "GitKraken MCP Server"
 feature: "Getting Started"
 content_type: "install"
@@ -22,9 +24,12 @@ custom_fields:
     page_type: "content"
     home_group: "clients"
     home_order: 20
+    rank_math_description: "Add the GitKraken MCP Server to OpenAI Codex CLI with codex mcp add, once the GitKraken CLI is installed and signed in with gk auth login."
 ---
 
 <kbd>Last updated: March 2026</kbd>
+
+The `codex mcp add gitkraken -- gk mcp` command adds the GitKraken MCP Server to OpenAI Codex CLI, and `codex mcp list` shows whether it installed correctly.
 
 > **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 

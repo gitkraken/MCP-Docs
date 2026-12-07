@@ -1,6 +1,8 @@
 ---
 title: "Set Up the GitKraken MCP Server in VS Code"
-description: "Install and configure the GitKraken MCP Server in VS Code using the GitKraken CLI."
+description: "Set up the GitKraken MCP Server in VS Code from the command palette as a stdio server that runs gk mcp, then find it under the Agent Mode tools icon."
+post_date: "2026-11-10 21:33:17"
+post_excerpt: "Set up the GitKraken MCP Server in VS Code from the command palette as a stdio server that runs gk mcp, then find it under the Agent Mode tools icon."
 product: "GitKraken MCP Server"
 feature: "Getting Started"
 content_type: "install"
@@ -22,9 +24,12 @@ custom_fields:
     page_type: "content"
     home_group: "clients"
     home_order: 50
+    rank_math_description: "Set up the GitKraken MCP Server in VS Code from the command palette as a stdio server that runs gk mcp, then find it under the Agent Mode tools icon."
 ---
 
 <kbd>Last updated: March 2026</kbd>
+
+**MCP: Add server...** in the VS Code command palette sets up the GitKraken MCP Server as a stdio server running `gk mcp`. The server then appears under the tools icon in **Agent Mode**; MCP tools must be enabled in VS Code settings for it to work.
 
 > **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 

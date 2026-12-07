@@ -1,6 +1,8 @@
 ---
-title: "issues_create"
-description: "Create a new issue. For Jira, repository_name is the project key. For Linear, repository_organization is the team UUID, key, or name."
+title: "issues_create Tool in the GitKraken MCP Server"
+description: "Create an issue in GitHub, GitLab, Jira, Azure DevOps, Linear, or Trello, with labels and assignees, using the issues_create tool in GitKraken MCP."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Create an issue in GitHub, GitLab, Jira, Azure DevOps, Linear, or Trello, with labels and assignees, using the issues_create tool in GitKraken MCP."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 30
     nav_parent: "mcp-tools-issues"
     page_type: "content"
+    rank_math_description: "Create an issue in GitHub, GitLab, Jira, Azure DevOps, Linear, or Trello, with labels and assignees, using the issues_create tool in GitKraken MCP."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Create a new issue. For Jira, repository_name is the project key. For Linear, repository_organization is the team UUID, key, or name.
+The `issues_create` tool in the GitKraken MCP Server creates a new issue in GitHub, GitLab, Jira, Azure DevOps, Azure DevOps Server, Linear, or Trello. For Jira, `repository_name` is the project key; for Linear, `repository_organization` is the team UUID, key, or name.
 
 <!-- generated:tool:start -->
 

@@ -1,6 +1,8 @@
 ---
-title: "pull_request_get_detail"
-description: "Get details for a specific pull request."
+title: "pull_request_get_detail Tool in the GitKraken MCP Server"
+description: "The pull_request_get_detail tool in GitKraken MCP returns a pull request's details and, except on Azure DevOps, the files it changes."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "The pull_request_get_detail tool in GitKraken MCP returns a pull request's details and, except on Azure DevOps, the files it changes."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 50
     nav_parent: "mcp-tools-pull-requests"
     page_type: "content"
+    rank_math_description: "The pull_request_get_detail tool in GitKraken MCP returns a pull request's details and, except on Azure DevOps, the files it changes."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Get details for a specific pull request.
+Through the GitKraken MCP Server, `pull_request_get_detail` gets the details of one pull request by its `pull_request_id`. Set `pull_request_files` to true to also retrieve the files changed in the pull request, which Azure DevOps does not support.
 
 Use this tool when you want to:
 

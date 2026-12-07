@@ -1,6 +1,8 @@
 ---
-title: "git_log_or_diff"
-description: "Show commit logs or changes between commits (git log --oneline or git diff)."
+title: "git_log_or_diff Tool in the GitKraken MCP Server"
+description: "Use git_log_or_diff in GitKraken MCP to read commit history filtered by author, date, or range, or to diff two commits or branches."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Use git_log_or_diff in GitKraken MCP to read commit history filtered by author, date, or range, or to diff two commits or branches."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 90
     nav_parent: "mcp-tools-git"
     page_type: "content"
+    rank_math_description: "Use git_log_or_diff in GitKraken MCP to read commit history filtered by author, date, or range, or to diff two commits or branches."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Show commit logs or changes between commits (`git log --oneline` or `git diff`).
+`git_log_or_diff` in the GitKraken MCP Server shows commit logs (`git log --oneline`) or the changes between commits (`git diff`), depending on whether `action` is `log` or `diff`. It is read-only; both actions accept a `revision_range`, and logs can be filtered by `authors`, `since`, and `until`.
 
 Use this tool when you want to:
 

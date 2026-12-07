@@ -1,6 +1,8 @@
 ---
-title: "gitlens_launchpad"
-description: "Opens Launchpad in GitLens."
+title: "gitlens_launchpad Tool in the GitKraken MCP Server"
+description: "Use the gitlens_launchpad tool in GitKraken MCP to open Launchpad in GitLens for a working directory."
+post_date: "2026-11-11 04:05:23"
+post_excerpt: "Use the gitlens_launchpad tool in GitKraken MCP to open Launchpad in GitLens for a working directory."
 product: "GitKraken MCP Server"
 feature: "Tools"
 content_type: "reference"
@@ -20,11 +22,12 @@ custom_fields:
     nav_order: 10
     nav_parent: "mcp-tools-gitlens"
     page_type: "content"
+    rank_math_description: "Use the gitlens_launchpad tool in GitKraken MCP to open Launchpad in GitLens for a working directory."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Opens [Launchpad](https://help.gitkraken.com/gitlens/gl-launchpad/) in GitLens.
+`gitlens_launchpad` is the GitKraken MCP Server tool that opens [Launchpad](https://help.gitkraken.com/gitlens/gl-launchpad/) in GitLens for the working directory you pass in `directory`. The tool is read-only.
 
 Use this tool when you want to:
 
