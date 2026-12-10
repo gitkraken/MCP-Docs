@@ -1,116 +1,248 @@
-# GitKraken MCP Documentation
+# GitKraken MCP Documentation — Full Content
 
 > Official documentation for the GitKraken MCP Server, a tool that connects AI agents and IDEs to GitKraken's Git, issue tracking, and pull request workflows via the MCP standard.
 
-The GitKraken MCP Server can be installed via GitLens (bundled, no setup required in most cases) or the GitKraken CLI. It exposes tools and prompts that allow AI agents to perform Git operations, manage issues, review pull requests, and more across GitHub, GitLab, Jira, and Azure DevOps. Requires Pro or higher for Issues, Pull Request, and private repo tools; Advanced or higher for enterprise Git and issue tracker integrations.
+Generated: 2026-12-10
 
 ---
 
-# Getting Started with the GitKraken MCP Server
+## Getting Started with the GitKraken MCP Server
 
-URL: https://help.gitkraken.com/mcp/MCP-getting-started/
+URL: https://help.gitkraken.com/mcp/mcp-getting-started/
+Description: Install the GitKraken MCP Server with GitLens 17.5 or later in VS Code-based IDEs, or set it up with the GitKraken CLI in Claude Code, Kiro, and other clients.
+
 Last updated: March 2026
 
 The GitKraken MCP Server gives AI agents direct access to your Git operations, issue tracking, and pull request workflows across GitHub, GitLab, Jira, and Azure DevOps. It works from any supported IDE or agent. Install it through GitLens or the GitKraken CLI.
+
+- [Install via GitLens](#install-via-gitlens)
+- [Install via GitKraken CLI](#install-via-gitkraken-cli)
+
+***
 
 ## Quick Start
 
 The fastest way to install the GitKraken MCP Server is through GitLens in VS Code or Cursor. In many cases, updating GitLens is all that's needed; the server installs automatically.
 
-Requires: VS Code 1.101.0 or later and GitLens 17.5 or later. Earlier versions require manual setup via the command palette. See Install via GitLens below.
+> **Requires:** VS Code 1.101.0 or later and GitLens 17.5 or later. Earlier versions require manual setup via the command palette. See [Install via GitLens](#install-via-gitlens) below.
 
-Which install method is right for you?
+**Which install method is right for you?**
 
-- Use the GitLens path if you work in VS Code, Cursor, Windsurf, Trae, or another VS Code-based IDE and want zero manual configuration.
-- Use the GitKraken CLI path if you work in Claude Desktop, JetBrains IntelliJ, Amazon Q Developer, Kiro, or Google Antigravity, or if you need to configure the server once across multiple agents.
+- **Use the GitLens path** if you work in VS Code, Cursor, Windsurf, Trae, or another VS Code–based IDE and want zero manual configuration.
+- **Use the GitKraken CLI path** if you work in Claude Desktop, JetBrains IntelliJ, Amazon Q Developer, Kiro, or Google Antigravity, or if you need to configure the server once across multiple agents.
 
-IDE comparison:
+| IDE | Install Method | Prerequisites |
+|---|---|---|
+| VS Code | GitLens (recommended) or CLI | VS Code 1.101.0+, GitLens 17.5+ |
+| VS Code Insiders | GitLens deeplink or CLI | VS Code 1.101.0+, GitLens 17.5+ |
+| Cursor | GitLens (recommended) or CLI | Windows: VC++ Redistributable |
+| Windsurf | GitLens deeplink | None |
+| Trae | GitLens deeplink | None |
+| Claude Desktop | CLI (manual JSON) | gk CLI authenticated |
+| Amazon Q Developer | CLI (form entry) | gk CLI authenticated |
+| Kiro | CLI (manual JSON) | gk CLI authenticated |
+| JetBrains IntelliJ | CLI (manual JSON) | JetBrains AI Assistant |
+| Google Antigravity | CLI (manual JSON) | gk CLI authenticated |
+| Claude Code | CLI (manual JSON) | gk CLI authenticated |
+| Codex CLI | CLI (manual JSON) | gk CLI authenticated |
+| Codex Desktop | CLI (manual JSON) | gk CLI authenticated |
+| Gemini CLI | CLI (manual JSON) | gk CLI authenticated |
 
-| IDE                  | Install Method              | Prerequisites                    |
-|----------------------|-----------------------------|----------------------------------|
-| VS Code              | GitLens (recommended) or CLI| VS Code 1.101.0+, GitLens 17.5+  |
-| VS Code Insiders     | GitLens deeplink or CLI     | VS Code 1.101.0+, GitLens 17.5+  |
-| Cursor               | GitLens (recommended) or CLI| Windows: VC++ Redistributable    |
-| Windsurf             | GitLens deeplink            | None                             |
-| Trae                 | GitLens deeplink            | None                             |
-| Claude Desktop       | CLI (manual JSON)           | gk CLI authenticated             |
-| Amazon Q Developer   | CLI (form entry)            | gk CLI authenticated             |
-| Kiro                 | CLI (manual JSON)           | gk CLI authenticated             |
-| JetBrains IntelliJ   | CLI (manual JSON)           | JetBrains AI Assistant           |
-| Google Antigravity   | CLI (manual JSON)           | gk CLI authenticated             |
-
-Once updated, see Verify installation below to confirm the server is active.
+Once updated, see [Verify installation](#verify-installation) to confirm the server is active.
 
 To use the GitKraken CLI instead, authenticate first:
 
-```
+```bash
 gk auth login
 ```
 
-Then add the GitKraken MCP Server to your preferred agent using the `gk mcp` command. Each IDE requires a one-time stdio transport configuration. See the IDE-specific steps below.
+Then add the **GitKraken MCP Server** to your preferred agent using the `gk mcp` command. Each IDE requires a one-time stdio transport configuration. See the IDE-specific steps below.
+
+***
 
 ## Install via GitLens
 
-The GitKraken MCP Server is bundled with GitLens version 17.5 and later. In most cases, updating GitLens is sufficient. The server installs automatically with no additional configuration.
+The GitKraken MCP Server is bundled with [GitLens](https://www.gitkraken.com/gitlens) version `17.5` and later. In most cases, updating GitLens is sufficient. The server installs automatically with no additional configuration.
 
-If the server does not install automatically, run the following command from the command palette in VS Code, Cursor, Windsurf, or any other VS Code-based IDE:
+If the server does not install automatically, run the following command from the command palette in VS Code, Cursor, Windsurf, or any other VS Code–based IDE:
 
-GitLens: Install GitKraken MCP Server
+**GitLens: Install GitKraken MCP Server**
+
+Search for "GitLens: Install GitKraken MCP Server" in the command palette.
 
 You can also install directly using the following deeplinks. Each link handles all configuration automatically:
 
-- VS Code: https://gitkraken.dev/deeplink?product=gitlens&path=/link/command/install-mcp&ide=vscode
-- VS Code Insiders: https://gitkraken.dev/deeplink?product=gitlens&path=/link/command/install-mcp&ide=vscode-insiders
-- Cursor: https://gitkraken.dev/deeplink?product=gitlens&path=/link/command/install-mcp&ide=cursor
-- Windsurf: https://gitkraken.dev/deeplink?product=gitlens&path=/link/command/install-mcp&ide=windsurf
-- Trae: https://gitkraken.dev/deeplink?product=gitlens&path=/link/command/install-mcp&ide=trae
+- [VS Code](https://gitkraken.dev/deeplink?product=gitlens&path=/link/command/install-mcp&ide=vscode)
+- [VS Code Insiders](https://gitkraken.dev/deeplink?product=gitlens&path=/link/command/install-mcp&ide=vscode-insiders)
+- [Cursor](https://gitkraken.dev/deeplink?product=gitlens&path=/link/command/install-mcp&ide=cursor)
+- [Windsurf](https://gitkraken.dev/deeplink?product=gitlens&path=/link/command/install-mcp&ide=windsurf)
+- [Trae](https://gitkraken.dev/deeplink?product=gitlens&path=/link/command/install-mcp&ide=trae)
 
-### Verify installation
+Each link handles all required configuration automatically.
 
-1. Ensure you are in Agent Mode.
-2. Run a test prompt: "What issues are assigned to me?" A working server will display an approval request for the issues_assigned_to_me tool.
-3. To inspect all available tools, click the tools icon in the Agent Mode toolbar.
-4. Scroll to the bottom of the list and confirm MCP Server: GitKraken (bundled with GitLens) is present.
+#### Verify installation
+
+1. Ensure you are in **Agent Mode**.
+2. Run a test prompt: `What issues are assigned to me?` A working server will display an approval request for the `issues_assigned_to_me` tool.
+3. To inspect all available tools, click the **tools icon** in the Agent Mode toolbar.
+
+Click the tools icon in Agent Mode to see all available MCP tools.
+
+4. Scroll to the bottom of the list and confirm **MCP Server: GitKraken (bundled with GitLens)** is present.
+
+The GitKraken MCP Server appears in the bundled tools list.
+
+***
 
 ## Install via GitKraken CLI
 
-You can also install the GitKraken MCP Server using the GitKraken CLI. After installation, run the following command to authenticate:
+You can also install the GitKraken MCP Server using the [GitKraken CLI](https://www.gitkraken.com/cli). Follow these steps to set up the MCP Server across different IDEs.
 
-```
+After installation, run the following command in your terminal to authenticate with your GitKraken account:
+
+```bash
 gk auth login
 ```
 
-Once authenticated, add the GitKraken MCP Server to your preferred agent.
+Once authenticated, add the **GitKraken MCP Server** to your preferred agent.
+
+---
 
 ### Third Party Tools Manual Setup
 
-Prerequisites: The GitKraken CLI must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
+> **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 
-#### VS Code
+Set up the GitKraken MCP Server in your client:
 
-To install the GitKraken MCP Server in VS Code, use the command palette:
+- [Claude Code](/mcp/mcp-install-claude-code/)
+- [OpenAI Codex CLI](/mcp/mcp-install-codex-cli/)
+- [Codex Desktop](/mcp/mcp-install-codex-desktop/)
+- [Gemini CLI](/mcp/mcp-install-gemini-cli/)
+- [VS Code](/mcp/mcp-install-vscode/)
+- [Cursor](/mcp/mcp-install-cursor/)
+- [Claude Desktop](/mcp/mcp-install-claude-desktop/)
+- [Amazon Q Developer](/mcp/mcp-install-amazon-q-developer/)
+- [Kiro IDE](/mcp/mcp-install-kiro/)
+- [JetBrains IntelliJ](/mcp/mcp-install-jetbrains-intellij/)
+- [Google Antigravity](/mcp/mcp-install-antigravity/)
 
-1. Open the command palette and select "MCP: Add server..."
-2. When prompted, select "stdio" as the server type.
-3. In the next prompt, enter the following command: gk mcp
-4. Provide a name for the server and press Enter.
-5. To verify, make sure you are in Agent Mode, then click the tools icon in the Agent Mode toolbar to confirm the GitKraken MCP Server appears in the list.
+## Next Steps
 
-Note: MCP Tools must be enabled in VS Code settings for the server to function.
-Reference: https://code.visualstudio.com/docs/copilot/customization/mcp-servers#_enable-mcp-support-in-vs-code
+After completing installation, visit our [Example Workflows](/mcp/MCP-example-workflows) to see how the GitKraken MCP Server automates Git operations, issue tracking, and pull request workflows directly from your AI agent.
 
-#### Cursor
+---
 
-To install the GitKraken MCP Server in Cursor:
+## GitKraken MCP Apps
 
-Option A: GitLens command palette (recommended if you have GitLens installed):
-Run "GitLens: Install GitKraken MCP Server" from the command palette. This handles all configuration automatically.
+URL: https://help.gitkraken.com/mcp/mcp-apps/
+Description: GitKraken MCP Apps replace plain git_status and git_graph output with interactive Git Status and Git Graph apps in hosts that render them, such as VS Code.
 
-Option B: Manual JSON config:
+Last updated: April 2026
 
-1. Open the command palette and select "View: Open MCP Settings".
-2. If no servers are installed, click "Add Custom MCP" to begin setup.
-3. Add the GitKraken MCP Server configuration to the JSON file:
+**GitKraken MCP Apps** are interactive UI experiences exposed through the GitKraken MCP server. In compatible hosts, they replace plain tool output with a rendered app. The current apps focus on Git repository overview workflows: **Git Status** and **Git Graph**.
+
+> **Requirements:**
+> - [GitKraken CLI](https://www.gitkraken.com/cli) installed and authenticated (`gk auth login`)
+> - GitKraken MCP server configured in your MCP host
+> - A host that supports MCP App HTML resource rendering
+
+***
+
+## Quick Start
+
+1. Install the [GitKraken CLI](https://www.gitkraken.com/cli) and authenticate: `gk auth login`
+2. Install the MCP server for your host:
+
+```bash
+gk mcp install <client>
+```
+
+Replace `<client>` with your host name (for example, `vscode`, `vscode-insiders`, or `claude-desktop`). This generates and writes the configuration automatically. If your host is not supported by the install command, see [Manual configuration](#generate-the-configuration).
+
+3. Restart the host application.
+4. In a Git repository, ask `What changes are pending in the repo` to open the Git Status app, or `Visualize the commit history in a graph` to open the Git Graph app.
+
+If your host supports MCP App rendering, the app opens instead of plain text output. If it does not, the base tool output appears normally.
+
+***
+
+## What are MCP Apps
+
+GitKraken MCP Apps extend the base MCP tools with an interactive HTML interface. When a compatible host calls `git_status` or `git_graph`, the server attaches a UI resource to the tool result. The host renders that resource as an app.
+
+There are three layers to understand:
+
+| Layer | What it does |
+|---|---|
+| Base MCP tool (`git_status`, `git_graph`) | Works in any host, with or without app UI |
+| MCP App resource (`ui://gk-cli/app/git-status`, `ui://gk-cli/app/git-graph`) | Registered when app assets are available |
+| App-only helper (`app_tool_box`) | Dispatches actions used by the app frontend; not intended for direct agent use |
+
+The `app_tool_box` helper is required for the app UI to function. If it is missing, the base tool still works, but the app will not load.
+
+Both apps share one frontend bundle. `git_status` opens the overview in status mode; `git_graph` opens it in graph mode.
+
+### Compatible hosts
+
+MCP App rendering depends on host support. The following hosts are known to render the app UI:
+
+- VS Code
+- VS Code Insiders
+- Claude Desktop (limited support in the non-code tab)
+
+Rendering is not guaranteed in every host, even those listed above. Other MCP hosts can run the base `git_status` and `git_graph` tools and return plain output; they just may not render the interactive app. GitKraken is actively working to expand rendering support across additional coding agent providers.
+
+***
+
+## Set Up MCP Apps
+
+MCP Apps currently work in **VS Code** and **VS Code Insiders**, with limited support in **Claude Desktop**.
+
+### Install with the CLI (recommended)
+
+The easiest way to configure MCP Apps is to run:
+
+```bash
+gk mcp install <client>
+```
+
+Replace `<client>` with the name of your host (`vscode`, `vscode-insiders`, or `claude-desktop`). This command writes the configuration directly to the correct file for your host with no manual editing required.
+
+### Generate the configuration
+
+If `gk mcp install` does not support your host, generate a config snippet and add it manually:
+
+```bash
+gk mcp config <client>
+```
+
+Replace `<client>` with the name of your host, then place the generated configuration into the correct config file for your host.
+
+### Config file locations
+
+The following tables list the default config file path for each supported setup host.
+
+**macOS and Linux**
+
+| Host | Config file |
+|---|---|
+| VS Code | `~/.vscode/mcp.json` |
+| VS Code Insiders | `~/.vscode-insiders/mcp.json` |
+| Claude Desktop | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+
+**Windows**
+
+| Host | Config file |
+|---|---|
+| VS Code | `%APPDATA%\Code\User\mcp.json` |
+| VS Code Insiders | `%APPDATA%\Code - Insiders\User\mcp.json` |
+| Claude Desktop | `%APPDATA%\Claude\claude_desktop_config.json` |
+
+> **Note:** VS Code uses a `/servers/GitKraken` path; Claude Desktop and most other JSON-based hosts use `/mcpServers/GitKraken`.
+
+### Example configuration
+
+For most JSON-based hosts, the configuration looks like this:
 
 ```json
 {
@@ -123,14 +255,1558 @@ Option B: Manual JSON config:
 }
 ```
 
-Note: Windows users must have the latest Microsoft Visual C++ Redistributable installed.
+For VS Code specifically:
 
-#### Claude Desktop
+```json
+{
+  "servers": {
+    "GitKraken": {
+      "type": "stdio",
+      "command": "gk",
+      "args": ["mcp"]
+    }
+  }
+}
+```
 
-To configure the GitKraken MCP Server in Claude Desktop:
+After updating the config file, restart the host application.
 
-1. From the app toolbar, open Settings, then navigate to the Developer tab.
-2. Click "Edit Config" to open the claude_desktop_config.json directory.
+***
+
+## Use the Git Status App
+
+To open the Git Status app, ask your agent:
+
+```
+What changes are pending in the repo
+```
+
+This reliably calls the `git_status` tool. In a compatible host, the MCP App opens inline.
+
+> **Note:** In VS Code Copilot, a generic prompt like "show me git status" may not call the `git_status` tool at all, or may handle it without opening the app. Use the prompt above to target the tool directly.
+
+The Git Status app lists pending changes grouped by state, with inline actions for staging, stashing, fetching, and committing.
+
+**What you can do in the Git Status app:**
+
+- Review branch name and upstream status
+- See counts for staged, unstaged, untracked, conflicted, and ignored files
+- Browse grouped file lists with file paths and change labels
+- Fetch the latest remote state
+- Stage all changes at once or stage individual files
+- Unstage individual files
+- Stash all changes
+- Use the **Ask AI to... Stage all & commit** action to prefill a commit prompt in chat (does not commit immediately)
+- Open the repository graph in GitLens
+
+***
+
+## Use the Git Graph App
+
+To open the Git Graph app, ask your agent:
+
+```
+Visualize the commit history in a graph
+```
+
+This reliably calls the `git_graph` tool. In a compatible host, the MCP App opens inline.
+
+> **Note:** In VS Code Copilot, a generic prompt like "show me the graph" may cause the agent to call `gitlens_open_graph` instead, which opens the GitLens commit graph as a separate editor tab rather than the MCP App. Use the prompt above to target the `git_graph` tool directly.
+
+The Git Graph app shows current, remote, and target branch status alongside a visual commit history.
+
+**What you can do in the Git Graph app:**
+
+- Compare current, remote, and target branch status at a glance, including sync state and commits ahead or behind
+- Browse commit history in a graph view with merge indicators, authors, and relative timestamps
+- Select a target branch for comparison
+- Refresh the graph
+- Fetch, pull, or push
+- Open the full repository graph in GitLens
+
+***
+
+## Read-only mode
+
+The GitKraken MCP server can run in read-only mode. When it does:
+
+- The app UI still loads and repository data is still visible.
+- Write actions (stage, unstage, stash, commit, push, pull) are unavailable.
+- The app surfaces a read-only state indicator.
+
+If the app opens but write actions are disabled, check whether `--readonly` is present in the server args.
+
+***
+
+## Troubleshoot MCP Apps
+
+### `git_status` works, but no app UI appears
+
+The base tool ran successfully, but the app did not render.
+
+**Check:**
+
+1. Restart the host after updating the config.
+2. Confirm your host supports MCP App rendering. See [Compatible hosts](#compatible-hosts).
+
+---
+
+### `git_status` exists, but `app_tool_box` does not
+
+**Most likely cause:** The `mcp_resources` directory is missing from the GitKraken CLI installation.
+
+**Check:**
+
+1. Confirm the installed `gk` binary has a sibling `mcp_resources` directory. If assets are missing, the app layer is not registered.
+2. Reinstall the GitKraken CLI to restore the binary and resources together.
+
+---
+
+### App UI loaded before but no longer appears
+
+**Likely causes:**
+
+- The `gk` binary was moved without its `mcp_resources` folder.
+- An upgrade left the binary and resource directory out of sync.
+
+**Check:**
+
+1. Verify the active `gk` executable path.
+2. Confirm `mcp_resources` exists next to the active binary.
+3. Reinstall the GitKraken CLI to restore the binary and resources together.
+
+---
+
+### App opens, but write actions (commit, push, stash) are disabled
+
+**Check:**
+
+1. Confirm `--readonly` is not present in the server args.
+2. Confirm the repository state supports the action (for example, there are staged changes to commit, or there are local commits to push).
+
+---
+
+### Host cannot find the GitKraken MCP server
+
+**Check:**
+
+1. Confirm the config file is at the correct path for your host. See [Config file locations](#config-file-locations).
+2. Confirm the config syntax matches the format expected by your host (JSON vs. TOML; `/servers` vs. `/mcpServers`).
+3. Confirm the `command` value points to a valid `gk` executable.
+4. Run `gk --version` in a terminal to verify the binary is accessible.
+
+---
+
+### Troubleshooting checklist
+
+Use this checklist to work through most MCP Apps issues:
+
+1. Confirm the GitKraken CLI is installed and runnable (`gk --version`).
+2. Confirm the MCP host is pointing at the correct `gk` executable.
+3. Confirm the server args include `mcp`.
+4. Restart the MCP host application.
+5. Run `git_status` in a known Git repository.
+6. If the tool runs but no app appears, verify your host supports MCP App rendering.
+7. If the app still does not appear, reinstall the GitKraken CLI so the binary and `mcp_resources` are restored together.
+
+***
+
+## Next Steps
+
+- See [Getting Started with the GitKraken MCP Server](/mcp/MCP-getting-started) to install or reconfigure the server.
+- See the [Tools Reference](/mcp/MCP-tools-reference) for the full list of available tools.
+- See [Example Workflows](/mcp/MCP-example-workflows) for common Git and issue tracking workflows.
+
+---
+
+## Example Workflows for the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-example-workflows/
+Description: Ask an AI agent with the GitKraken MCP Server to list your assigned Jira and GitHub issues, branch from a Jira issue, or trace a change with git_blame.
+
+Last updated: March 2026
+
+An AI agent connected to the **GitKraken MCP Server** can list the issues assigned to you in Jira or GitHub, create a branch to start work on a Jira issue, and find out who last changed a function and why. Each workflow gives the prompt to ask and the tools the agent calls.
+
+> **Requirements:**
+> - Pro or higher plan
+> - [GitKraken CLI](https://www.gitkraken.com/cli) installed and authenticated (`gk auth login`)
+> - GitHub or Jira integration configured in GitKraken for issue-related workflows (Advanced or higher for Jira Data Center)
+
+| Workflow | Tools Called | Integration Required |
+|---|---|---|
+| [Query assigned issues](#query-jira-and-github-for-assigned-issues) | `issues_assigned_to_me` | Jira or GitHub |
+| [Start work on a Jira issue](#start-work-on-a-jira-issue) | `issues_get_detail`, `git_branch`, `git_checkout` | Jira |
+| [Debug and understand history](#debug-and-understand-history) | `git_blame` | Any Git repo |
+
+### Query Jira and GitHub for Assigned Issues
+
+**Use this when** you want a unified view of issues assigned to you across Jira and/or GitHub without switching between tools.
+
+Manually checking Jira or GitHub for your assigned issues can be tedious. Instead, ask your agent:
+
+```
+What issues are assigned to me?
+```
+
+This prompt uses the `issues_assigned_to_me` tool to query Jira and/or GitHub and list all issues assigned to your account.
+
+### Start Work on a Jira Issue
+
+**Use this when** you want to start work on a Jira ticket and have a properly named branch created automatically. **Use `git_branch` directly when** you already know the exact branch name you want and don't need issue details fetched.
+
+To start work on a specific task, use the following prompt:
+
+```
+Start work on Jira issue <issue-id>
+```
+
+Replace `<issue-id>` with the actual issue ID.
+The **GitKraken MCP Server** will call the `issues_get_detail` tool, fetch issue details, check your workspace, and create a new branch for that issue.
+
+Depending on your agent and model, your IDE may then modify related files or call tools such as `git_status` and `git_add_or_commit`.
+
+### Debug and Understand History
+
+**Use this when** you need to identify who changed a specific function and why, and want the context summarized automatically. **Use GitLens inline blame instead when** you already know the file and line and want a quick visual reference in your editor.
+
+While [GitLens](https://www.gitkraken.com/gitlens) helps visualize commit history, it depends on meaningful commit messages. You can use the **GitKraken MCP Server** to investigate change history automatically.
+
+Ask:
+
+```
+Who last changed the <function-name> function and why?
+```
+
+The **GitKraken MCP Server** will call the `git_blame` tool and relevant Git commands to gather and summarize context for you.
+
+### Next Steps
+
+Now that you understand how to use the GitKraken MCP Server, explore more workflows:
+
+- Check out the [Tools Reference](/mcp/MCP-tools-reference) for a list of available tools and usage examples.
+- Visit the [Prompt Reference](/mcp/MCP-prompts-reference) for predefined prompts you can reuse or adapt.
+
+By combining these tools and prompts, you can build your own automated GitKraken MCP workflows to simplify repetitive development tasks.
+
+---
+
+## GitKraken MCP Server Tools Reference
+
+URL: https://help.gitkraken.com/mcp/mcp-tools-reference/
+Description: Look up each GitKraken MCP Server tool that agents get from tools/list, whether it is read-only, and the plan its category requires.
+
+Last updated: November 2026
+
+Each tool in the **GitKraken MCP Server** lets an agent work with Git or with an integration you have set up, such as GitHub, GitLab, Jira, or Azure DevOps.
+
+***
+
+## Quick Start
+
+The GitKraken MCP Server exposes tools that AI agents access via the `tools/list` MCP command. These tools cover git operations, GitLens workflows, issue tracking, and pull request management across GitHub, GitLab, Jira, and Azure DevOps.
+
+Tools are organized into the following categories:
+
+- **Git**: Stage files, commit, view blame, manage branches, checkout, log or diff, fetch, pull, push, stash, check status, manage worktrees, and show the commit graph, the commit composer and the conflict resolution UI. Available on all plans; private remote operations require **Pro or higher**.
+- **GitKraken**: List workspaces. Available on all plans.
+- **GitLens**: Open Launchpad, start work on an issue, start a PR review. Requires a [GitLens](https://www.gitkraken.com/gitlens) plan.
+- **Issues**: Create issues, add comments, fetch assigned issues, retrieve issue details. Requires **Pro or higher** for cloud issue trackers (GitHub Issues, GitLab, Jira Cloud); **Advanced or higher** for enterprise trackers (Jira Data Center, Azure DevOps Server).
+- **Pull Requests**: Create PRs, find assigned PRs, create reviews, retrieve comments, retrieve PR details. Requires **Pro or higher**.
+- **Repository**: Get file content. Available on all plans for public repos; **Pro or higher** for private repos.
+- **MCP Apps**: Helpers that GitKraken MCP Apps call to run their interface. Agents must not call them.
+
+You can enable or disable individual tools in your AI IDE or agent configuration. To see these tools applied in practice, refer to the [Example Workflows](/mcp/MCP-example-workflows) page.
+
+> **Requirements:**
+> - [GitKraken CLI](https://www.gitkraken.com/cli) installed and authenticated (`gk auth login`)
+> - **Pro or higher** for Issues, Pull Request, and private repo tools
+> - **Advanced or higher** for enterprise Git and issue tracker integrations
+> - [GitLens](https://www.gitkraken.com/gitlens) 1.101.0 or later for GitLens tools
+
+***
+
+## Summary
+
+| Tool | Category | Read-only | Description |
+|------|----------|-----------|-------------|
+| [`app_tool_box`](/mcp/mcp-tool-app-tool-box/) | MCP Apps (app-only) | No | Internal helper for GitKraken MCP apps. App-only — agents must not call this tool. |
+| [`app_update_user_preferences`](/mcp/mcp-tool-app-update-user-preferences/) | MCP Apps (app-only) | No | Update GitKraken CLI user preferences for MCP apps. App-only; agents must not call this tool. |
+| [`git_add`](/mcp/mcp-tool-git-add/) | Git | No | Add file contents to the index (git add &lt;pathspec&gt;). |
+| [`git_blame`](/mcp/mcp-tool-git-blame/) | Git | Yes | Show what revision and author last modified each line of a file (git blame &lt;file&gt;). |
+| [`git_branch`](/mcp/mcp-tool-git-branch/) | Git | No | List or create branches (git branch). |
+| [`git_checkout`](/mcp/mcp-tool-git-checkout/) | Git | No | Switch branches or restore working tree files (git checkout &lt;branch&gt;). |
+| [`git_commit`](/mcp/mcp-tool-git-commit/) | Git | No | Record changes to the repository (git commit -m &lt;message&gt; [files...]). |
+| [`git_commit_composer`](/mcp/mcp-tool-git-commit-composer/) | Git | Yes | Show the commit composer for a repository, will open a UI if client supports it. |
+| [`git_fetch`](/mcp/mcp-tool-git-fetch/) | Git | No | Download objects and refs from another repository (git fetch). |
+| [`git_graph`](/mcp/mcp-tool-git-graph/) | Git | Yes | Show the commit graph for a repository (git log --graph), will open a UI if client supports it. |
+| [`git_log_or_diff`](/mcp/mcp-tool-git-log-or-diff/) | Git | Yes | Show commit logs or changes between commits (git log --oneline or git diff). |
+| [`git_pull`](/mcp/mcp-tool-git-pull/) | Git | No | Fetch from and integrate with another repository or a local branch (git pull). |
+| [`git_push`](/mcp/mcp-tool-git-push/) | Git | No | Update remote refs along with associated objects (git push). |
+| [`git_resolve`](/mcp/mcp-tool-git-resolve/) | Git | Yes | Show the conflict resolution UI for a repository, will open a UI if client supports it. |
+| [`git_stash`](/mcp/mcp-tool-git-stash/) | Git | No | Stash the changes in a dirty working directory (git stash). |
+| [`git_status`](/mcp/mcp-tool-git-status/) | Git | Yes | Show the working tree status (git status), will open a UI if client supports it. |
+| [`git_worktree`](/mcp/mcp-tool-git-worktree/) | Git | No | List or add git worktrees (git worktree &lt;action&gt;). |
+| [`gitkraken_workspace_list`](/mcp/mcp-tool-gitkraken-workspace-list/) | GitKraken | Yes | Lists all Gitkraken workspaces |
+| [`gitlens_launchpad`](/mcp/mcp-tool-gitlens-launchpad/) | GitLens | Yes | Gitlens Launchpad. Gets your open pull requests prioritized by what needs attention: ready to merge, has conflicts, awaiting review, etc. Helpful for checking todos, outstanding tasks, or deciding what to work on next. |
+| [`gitlens_start_review`](/mcp/mcp-tool-gitlens-start-review/) | GitLens | No | Gitlens Start Review. Creates a dedicated worktree and reviews your PR with an AI agent. |
+| [`gitlens_start_work`](/mcp/mcp-tool-gitlens-start-work/) | GitLens | No | Gitlens Start Work. Creates a work based on an issue. This tool will create a branch and link it with the issue, keeping context visible throughout your work. |
+| [`issues_add_comment`](/mcp/mcp-tool-issues-add-comment/) | Issues | No | Add a comment to an issue |
+| [`issues_assigned_to_me`](/mcp/mcp-tool-issues-assigned-to-me/) | Issues | Yes | Fetch issues assigned to the user. Set assigned_to_me=false to broaden the result to all visible issues. To filter server-side by assignee, set unassigned=true for issues with no assignee, or assigned_to=&lt;user&gt; for issues assigned to a specific person (assigned_to_me, unassigned and assigned_to are mutually exclusive). Narrow results further with repository_name/repository_organization (GitHub), project/issue_type (Jira), or is_closed. |
+| [`issues_create`](/mcp/mcp-tool-issues-create/) | Issues | No | Create a new issue. For Jira, repository_name is the project key. For Linear, repository_organization is the team UUID, key, or name. |
+| [`issues_get_detail`](/mcp/mcp-tool-issues-get-detail/) | Issues | Yes | Retrieve detailed information about a specific issue by its unique ID. For Jira Epics, the response includes a childIssues array containing all issues linked to the epic. |
+| [`pull_request_assigned_to_me`](/mcp/mcp-tool-pull-request-assigned-to-me/) | Pull Requests | Yes | Search pull requests where you are the author or assignee. Set reviewer to true to also include pull requests where you are a requested reviewer (github and gitlab only). |
+| [`pull_request_create`](/mcp/mcp-tool-pull-request-create/) | Pull Requests | No | Create a new pull request |
+| [`pull_request_create_review`](/mcp/mcp-tool-pull-request-create-review/) | Pull Requests | No | Create a review for a pull request |
+| [`pull_request_get_comments`](/mcp/mcp-tool-pull-request-get-comments/) | Pull Requests | Yes | Get all the comments in a pull requests |
+| [`pull_request_get_detail`](/mcp/mcp-tool-pull-request-get-detail/) | Pull Requests | Yes | Get an specific pull request |
+| [`repository_get_file_content`](/mcp/mcp-tool-repository-get-file-content/) | Repository | Yes | Get file content from a repository |
+
+---
+
+## When to Use Which Tool
+
+| I want to… | Use this tool |
+|---|---|
+| See who last changed a specific line | `git_blame` |
+| Review commit history or compare branches/commits | `git_log_or_diff` |
+| Show the commit graph for a repository | `git_graph` |
+| Stage files before committing | `git_add` |
+| Commit staged changes with a message | `git_commit` |
+| Start work on an issue (creates branch + worktree) | `gitlens_start_work` |
+| Create or list branches manually | `git_branch` |
+| Switch branches or restore files | `git_checkout` |
+| Review a pull request (diff view + agent workflow) | `gitlens_start_review` |
+| Get pull request details only | `pull_request_get_detail` |
+| Check working directory status | `git_status` |
+| Save work in progress without committing | `git_stash` |
+| Download objects and refs from a remote | `git_fetch` |
+| Fetch from and integrate with another repository or a local branch | `git_pull` |
+| Push local commits to a remote | `git_push` |
+| Open the conflict resolution UI for a repository | `git_resolve` |
+| List or create git worktrees | `git_worktree` |
+| List GitKraken workspaces | `gitkraken_workspace_list` |
+| Get file content from a repository | `repository_get_file_content` |
+| Open GitLens Launchpad | `gitlens_launchpad` |
+| Open the commit composer for a repository | `git_commit_composer` |
+| Fetch issues assigned to you | `issues_assigned_to_me` |
+| Get details for a specific issue | `issues_get_detail` |
+| Add a comment to an issue | `issues_add_comment` |
+| Create a new issue | `issues_create` |
+| Find PRs where you are assignee, author, or reviewer | `pull_request_assigned_to_me` |
+| Create a review for a pull request | `pull_request_create_review` |
+| Get all comments on a pull request | `pull_request_get_comments` |
+| Create a new pull request | `pull_request_create` |
+
+---
+
+## Commit, Branch, and View History
+
+<table>
+<colgroup><col style="width:220px"><col></colgroup>
+<thead><tr><th>Tool</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>git_add</code></td><td>Add file contents to the index (<code>git add &lt;pathspec&gt;</code>).</td></tr>
+<tr><td><code>git_blame</code></td><td>Show what revision and author last modified each line of a file (<code>git blame &lt;file&gt;</code>).</td></tr>
+<tr><td><code>git_branch</code></td><td>List or create branches (<code>git branch</code>).</td></tr>
+<tr><td><code>git_checkout</code></td><td>Switch branches or restore working tree files (<code>git checkout &lt;branch&gt;</code>).</td></tr>
+<tr><td><code>git_commit</code></td><td>Record changes to the repository (<code>git commit -m &lt;message&gt; [files...]</code>).</td></tr>
+<tr><td><code>git_commit_composer</code></td><td>Show the commit composer for a repository. Opens a UI if the client supports it.</td></tr>
+<tr><td><code>git_fetch</code></td><td>Download objects and refs from another repository (<code>git fetch</code>).</td></tr>
+<tr><td><code>git_graph</code></td><td>Show the commit graph for a repository (<code>git log --graph</code>). Opens a UI if the client supports it.</td></tr>
+<tr><td><code>git_log_or_diff</code></td><td>Show commit logs or changes between commits (<code>git log --oneline</code> or <code>git diff</code>).</td></tr>
+<tr><td><code>git_pull</code></td><td>Fetch from and integrate with another repository or a local branch (<code>git pull</code>).</td></tr>
+<tr><td><code>git_push</code></td><td>Update remote refs along with associated objects (<code>git push</code>).</td></tr>
+<tr><td><code>git_resolve</code></td><td>Show the conflict resolution UI for a repository. Opens a UI if the client supports it.</td></tr>
+<tr><td><code>git_stash</code></td><td>Stash the changes in a dirty working directory (<code>git stash</code>).</td></tr>
+<tr><td><code>git_status</code></td><td>Show the working tree status (<code>git status</code>).</td></tr>
+<tr><td><code>git_worktree</code></td><td>List or add git worktrees. Use <code>list</code> to see all worktrees, or <code>add</code> to create a new one.</td></tr>
+</tbody>
+</table>
+
+---
+
+## Access GitKraken Workspaces
+
+| Tool | Description |
+|---|---|
+| `gitkraken_workspace_list` | Lists all GitKraken workspaces. |
+
+---
+
+## Start Work and Reviews with GitLens
+
+| Tool | Description |
+|---|---|
+| `gitlens_launchpad` | Opens [Launchpad](https://help.gitkraken.com/gitlens/gl-launchpad/) in GitLens. |
+| `gitlens_start_review` | Gets PR details, opens a new worktree and window, opens the diff view, and starts an agent on review. |
+| `gitlens_start_work` | Gets issue details, opens a new worktree and window, and starts an agent on work. |
+
+---
+
+## Query and Comment on Issues
+
+| Tool | Description |
+|---|---|
+| `issues_add_comment` | Add a comment to an issue. |
+| `issues_assigned_to_me` | Fetch all issues assigned to the current user. |
+| `issues_create` | Create a new issue. For Jira, `repository_name` is the project key. For Linear, `repository_organization` is the team UUID, key, or name. |
+| `issues_get_detail` | Retrieve detailed information about a specific issue by its unique ID. |
+
+---
+
+## Review and Manage Pull Requests
+
+| Tool | Description |
+|---|---|
+| `pull_request_assigned_to_me` | Search pull requests where you are the assignee, author, or reviewer. |
+| `pull_request_create` | Create a new pull request. |
+| `pull_request_create_review` | Create a review for a pull request. |
+| `pull_request_get_comments` | Get all comments on a pull request. |
+| `pull_request_get_detail` | Get details for a specific pull request. |
+
+---
+
+## Read File Content
+
+| Tool | Description |
+|---|---|
+| `repository_get_file_content` | Get file content from a repository. |
+
+---
+
+## Tools Used Only by MCP Apps
+
+| Tool | Description |
+|---|---|
+| `app_tool_box` | Internal helper for GitKraken MCP Apps. App-only: agents must not call this tool. |
+| `app_update_user_preferences` | Update GitKraken CLI user preferences for MCP Apps. App-only: agents must not call this tool. |
+
+---
+
+## Git Tools in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tools-git/
+Description: Stage, commit, branch, stash, fetch, pull, and push through the GitKraken MCP Server's Git tools, which also show the commit graph and conflict resolution UI.
+
+Last updated: November 2026
+
+The Git tools in the GitKraken MCP Server cover status, staging and commits, branches, history, remotes, stashes, and worktrees, and some show the commit graph, the commit composer, or the conflict resolution UI. They are available on all plans; private remote operations require **Pro or higher**.
+
+---
+
+---
+
+## git_add Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-add/
+Description: Stage files with git_add, the GitKraken MCP Server tool that adds the files you list, or every file, to a repository's Git index.
+
+Last updated: November 2026
+
+The `git_add` tool in the GitKraken MCP Server adds file contents to the index (`git add <pathspec>`) in the repository at `directory`. Pass `files` to add specific files; if you omit it, all files are added.
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | The directory to run git add in |
+| `files` | array of string | No | Optional array of files to add. If omitted, all files are added |
+
+---
+
+## git_blame Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-blame/
+Description: Find out who last changed each line of a file with git_blame, which runs git blame through the GitKraken MCP Server without changing the repository.
+
+Last updated: November 2026
+
+`git_blame` is a read-only tool in the GitKraken MCP Server that shows which revision and author last modified each line of a file (`git blame <file>`).
+
+Use this tool when you want to:
+
+- See who last changed a specific line
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | Yes |
+| Destructive | No |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | The directory to run git blame in |
+| `file` | string | Yes | The file to blame |
+
+---
+
+## git_branch Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-branch/
+Description: The git_branch tool lets an agent list the branches in a repository, or create a new one, through the GitKraken MCP Server.
+
+Last updated: November 2026
+
+The `git_branch` tool in the GitKraken MCP Server lists or creates branches (`git branch`), depending on whether `action` is `list` or `create`.
+
+Use this tool when you want to:
+
+- Create or list branches manually
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `action` | string | Yes | Git branch action to be executed. One of: `create`, `list` |
+| `directory` | string | Yes | The directory to run git branch in |
+| `branch_name` | string | No | (Optional) Name of the branch to create or delete |
+
+---
+
+## git_checkout Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-checkout/
+Description: Switch branches from an AI agent with git_checkout in the GitKraken MCP Server, which runs git checkout on the branch name you pass.
+
+Last updated: November 2026
+
+Agents call `git_checkout` in the GitKraken MCP Server to switch branches or restore working tree files (`git checkout <branch>`). The `branch` parameter must be a valid branch name without spaces.
+
+Use this tool when you want to:
+
+- Switch branches or restore files
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `branch` | string | Yes | The branch to checkout. This must be a valid branch name without spaces |
+| `directory` | string | Yes | The directory to run git checkout in |
+
+---
+
+## git_commit Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-commit/
+Description: Commit staged changes, or only the files you list, with a message and an optional body using the git_commit tool in the GitKraken MCP Server.
+
+Last updated: November 2026
+
+In the GitKraken MCP Server, `git_commit` records changes to the repository (`git commit -m <message> [files...]`) with the `message` you pass and an optional `description` for the body. If you omit `files`, all staged changes are committed.
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | The directory to run git commit in |
+| `message` | string | Yes | The commit message |
+| `description` | string | No | Optional commit description/body |
+| `files` | array of string | No | Optional array of files to commit. If omitted, all staged changes are committed |
+
+---
+
+## git_commit_composer Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-commit-composer/
+Description: git_commit_composer opens the GitKraken MCP Server's AI commit composer, which groups a repository's changes by area, commit type, or your own instructions.
+
+Last updated: November 2026
+
+The `git_commit_composer` tool in the GitKraken MCP Server shows the AI commit composer for a repository and opens it as a UI in clients that support MCP Apps. The `direction` parameter sets its initial grouping preset: `auto`, `area`, `type`, or `custom`.
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | Yes |
+| Destructive | No |
+| Opens an MCP App | Yes (`ui://gk-cli/app/git-commit-composer`) |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | Path of the working directory |
+| `custom_instructions` | string | No | Free-form guidance for the AI commit composer. Only meaningful when 'direction' is 'custom' |
+| `direction` | string | No | Initial grouping preset for the composer. 'auto' lets the AI choose; 'area' groups by codebase area / subsystem; 'type' groups by conventional commit type; 'custom' uses the supplied 'custom_instructions' text. Defaults to 'auto'. One of: `auto`, `area`, `type`, `custom` |
+
+---
+
+## git_fetch Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-fetch/
+Description: An agent can download objects and refs from another repository with git_fetch, a GitKraken MCP Server tool that runs git fetch in a given directory.
+
+Last updated: November 2026
+
+Through the GitKraken MCP Server, `git_fetch` downloads objects and refs from another repository (`git fetch`) into the repository at `directory`.
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | No |
+| Destructive | No |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | The directory to run git fetch in |
+
+---
+
+## git_graph Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-graph/
+Description: View a repository's commit graph with git_graph, a read-only GitKraken MCP Server tool that opens a graph UI in clients with MCP Apps support.
+
+Last updated: November 2026
+
+The GitKraken MCP Server's `git_graph` tool shows the commit graph for a repository (`git log --graph`) and opens it as a UI in clients that support MCP Apps. It is read-only and takes only the working directory.
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | Yes |
+| Destructive | No |
+| Opens an MCP App | Yes (`ui://gk-cli/app/git-graph`) |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | Path of the working directory |
+
+---
+
+## git_log_or_diff Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-log-or-diff/
+Description: Use git_log_or_diff in GitKraken MCP to read commit history filtered by author, date, or range, or to diff two commits or branches.
+
+Last updated: November 2026
+
+`git_log_or_diff` in the GitKraken MCP Server shows commit logs (`git log --oneline`) or the changes between commits (`git diff`), depending on whether `action` is `log` or `diff`. It is read-only; both actions accept a `revision_range`, and logs can be filtered by `authors`, `since`, and `until`.
+
+Use this tool when you want to:
+
+- Review commit history or compare branches/commits
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | Yes |
+| Destructive | No |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `action` | string | Yes | The action to perform: 'log' for commit logs or 'diff' for changes. One of: `log`, `diff` |
+| `directory` | string | Yes | The directory to run the command in |
+| `authors` | array of string | No | Optional array of author names or emails to filter commits by (only applies to 'log' action) |
+| `revision_range` | string | No | Optional revision range (e.g., 'HEAD', 'main..feature', 'abc123', 'HEAD~5..HEAD'). For 'diff' action, shows differences for the specified range. For 'log' action, shows commits in the range. Defaults to HEAD |
+| `since` | string | No | Optional date/timestamp/relative time to show commits after (e.g., '2024-01-01', '2 weeks ago', 'yesterday', '1 hour ago', '3 days ago'). Only applies to 'log' action |
+| `until` | string | No | Optional date/timestamp/relative time to show commits before (e.g., '2024-12-31', '1 week ago', 'today', 'yesterday', '2 hours ago'). Only applies to 'log' action |
+
+---
+
+## git_pull Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-pull/
+Description: Pull changes into a local repository with git_pull, a GitKraken MCP Server tool that fetches from another repository or local branch and integrates them.
+
+Last updated: November 2026
+
+Agents call `git_pull` through the GitKraken MCP Server to fetch from and integrate with another repository or a local branch (`git pull`).
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | The directory to run git pull in |
+
+---
+
+## git_push Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-push/
+Description: The git_push tool in the GitKraken MCP Server pushes local commits to a remote by updating remote refs and their associated objects.
+
+Last updated: November 2026
+
+In the GitKraken MCP Server, `git_push` updates remote refs along with associated objects (`git push`) for the repository at `directory`.
+
+Use this tool when you want to:
+
+- Push local commits to a remote
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | The directory to run git push in |
+
+---
+
+## git_resolve Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-resolve/
+Description: git_resolve opens the GitKraken MCP Server's conflict resolution UI for a repository, with optional guidance for its AI conflict resolution flow.
+
+Last updated: November 2026
+
+The GitKraken MCP Server's `git_resolve` tool shows the conflict resolution UI for a repository and opens it in clients that support MCP Apps. An optional `instructions` parameter passes guidance to the AI conflict resolution flow.
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | Yes |
+| Destructive | No |
+| Opens an MCP App | Yes (`ui://gk-cli/app/git-resolve`) |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | Path of the working directory |
+| `instructions` | string | No | Optional guidance for the AI conflict resolution flow |
+
+---
+
+## git_stash Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-stash/
+Description: git_stash in the GitKraken MCP Server saves work in progress without a commit, and can include untracked files, stash only staged changes, or name the stash.
+
+Last updated: November 2026
+
+`git_stash` stashes the changes in a dirty working directory (`git stash`) through the GitKraken MCP Server. You can include untracked files, stash only staged changes, or give the stash a name.
+
+Use this tool when you want to:
+
+- Save work in progress without committing
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | The directory to run git stash in |
+| `include_untracked` | boolean | No | When true, include untracked files in the stash |
+| `name` | string | No | Optional name for the stash (used as the stash message) |
+| `staged_only` | boolean | No | When true, stash only the currently staged changes and leave unstaged work untouched |
+
+---
+
+## git_status Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-status/
+Description: Check a repository's working tree status from an agent with git_status in GitKraken MCP, which also opens a status UI in clients with MCP Apps support.
+
+Last updated: November 2026
+
+`git_status` shows the working tree status (`git status`) of a repository through the GitKraken MCP Server and opens it as a UI in clients that support MCP Apps. The tool is read-only.
+
+Use this tool when you want to:
+
+- Check working directory status
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | Yes |
+| Destructive | No |
+| Opens an MCP App | Yes (`ui://gk-cli/app/git-status`) |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | Path of the working directory |
+
+---
+
+## git_worktree Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-git-worktree/
+Description: With the git_worktree tool, an agent connected to the GitKraken MCP Server can list a repository's Git worktrees or add a new one at a given path.
+
+Last updated: November 2026
+
+Through the GitKraken MCP Server, `git_worktree` lists or adds Git worktrees (`git worktree`). Set `action` to `list` to see all worktrees, or to `add` to create a new one at `path`, optionally on an existing `branch`.
+
+Use this tool when you want to:
+
+- List or create git worktrees
+
+| Property | Value |
+|----------|-------|
+| Category | Git |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `action` | string | Yes | Git worktree action to be executed. One of: `list`, `add` |
+| `directory` | string | Yes | The directory to run git worktree in |
+| `branch` | string | No | (Optional) Existing branch for the new worktree (used for add) |
+| `path` | string | No | (Optional) Path for the worktree (required for add) |
+
+---
+
+## GitKraken Tools in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tools-gitkraken/
+Description: The GitKraken MCP Server lists your GitKraken workspaces with one tool, gitkraken_workspace_list, available on all plans.
+
+Last updated: November 2026
+
+Your GitKraken workspaces are listed through `gitkraken_workspace_list`, the GitKraken tool in the GitKraken MCP Server. It is available on all plans.
+
+---
+
+---
+
+## gitkraken_workspace_list Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-gitkraken-workspace-list/
+Description: gitkraken_workspace_list is a read-only GitKraken MCP Server tool that lists all GitKraken workspaces and takes no parameters.
+
+Last updated: November 2026
+
+When an agent calls `gitkraken_workspace_list`, the GitKraken MCP Server lists all GitKraken workspaces. The tool takes no parameters and is read-only.
+
+Use this tool when you want to:
+
+- List GitKraken workspaces
+
+| Property | Value |
+|----------|-------|
+| Category | GitKraken |
+| Read-only | Yes |
+| Destructive | No |
+
+## Parameters
+
+This tool takes no parameters.
+
+---
+
+## GitLens Tools in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tools-gitlens/
+Description: GitLens tools in the GitKraken MCP Server open Launchpad, start work on an issue, and start a PR review, and they require a GitLens plan.
+
+Last updated: November 2026
+
+Three GitKraken MCP Server tools work through GitLens: they open Launchpad, start work on an issue, and start a PR review. They require a [GitLens](https://www.gitkraken.com/gitlens) plan.
+
+---
+
+---
+
+## gitlens_launchpad Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-gitlens-launchpad/
+Description: Use the gitlens_launchpad tool in GitKraken MCP to open Launchpad in GitLens for a working directory.
+
+Last updated: November 2026
+
+`gitlens_launchpad` is the GitKraken MCP Server tool that opens [Launchpad](https://help.gitkraken.com/gitlens/gl-launchpad/) in GitLens for the working directory you pass in `directory`. The tool is read-only.
+
+Use this tool when you want to:
+
+- Open GitLens Launchpad
+
+| Property | Value |
+|----------|-------|
+| Category | GitLens |
+| Read-only | Yes |
+| Destructive | No |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | Path of the working directory |
+
+---
+
+## gitlens_start_review Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-gitlens-start-review/
+Description: The gitlens_start_review tool in GitKraken MCP opens a pull request in a new worktree and window, shows the diff, and starts an agent on the review.
+
+Last updated: November 2026
+
+The `gitlens_start_review` tool in the GitKraken MCP Server takes a pull request URL, gets the PR details, opens a new worktree and window, opens the diff view, and starts an agent on the review. Pass `instructions` only when the user asked for a specific review focus.
+
+Use this tool when you want to:
+
+- Review a pull request (diff view + agent workflow)
+
+| Property | Value |
+|----------|-------|
+| Category | GitLens |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | Path of the working directory |
+| `pr_url` | string | Yes | URL of the PR to start review |
+| `instructions` | string | No | OPTIONAL. Use this ONLY if the user explicitly provided specific requirements about the review focus, review criteria, or what aspects to check. Do NOT use this parameter unless you are 100% certain about the user's intentions. Examples: 'focus on security issues', 'check for performance regressions', 'review only the authentication logic' |
+
+---
+
+## gitlens_start_work Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-gitlens-start-work/
+Description: Given an issue URL, gitlens_start_work in GitKraken MCP creates a branch and worktree, opens a new window, and starts an agent on the issue.
+
+Last updated: November 2026
+
+Starting from an issue URL, `gitlens_start_work` in the GitKraken MCP Server gets the issue details, creates a branch and a new worktree, opens it in a new window, and starts an agent working on the issue.
+
+Use this tool when you want to:
+
+- Start work on an issue (creates branch + worktree)
+
+| Property | Value |
+|----------|-------|
+| Category | GitLens |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `directory` | string | Yes | Path of the working directory |
+| `issue_url` | string | Yes | URL of the issue to start work on |
+| `instructions` | string | No | OPTIONAL. Use this ONLY if the user explicitly provided specific requirements about the implementation approach, or additional context to supplement the issue. Do NOT use this parameter unless you are 100% certain about the user's intentions |
+
+---
+
+## Issues Tools in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tools-issues/
+Description: Create, read, and comment on GitHub, GitLab, Jira, and Azure DevOps issues from an agent with the GitKraken MCP Server's Issues tools.
+
+Last updated: November 2026
+
+Agents use the Issues tools in the GitKraken MCP Server to create issues, add comments, fetch assigned issues, and retrieve issue details. Cloud issue trackers (GitHub Issues, GitLab, Jira Cloud) require **Pro or higher**; enterprise trackers (Jira Data Center, Azure DevOps Server) require **Advanced or higher**.
+
+---
+
+---
+
+## issues_add_comment Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-issues-add-comment/
+Description: Comment on a GitHub, GitLab, Jira, Azure DevOps, Linear, or Trello issue with issues_add_comment, a GitKraken MCP Server tool.
+
+Last updated: November 2026
+
+`issues_add_comment` adds a comment to an issue in GitHub, GitLab, Jira, Azure DevOps, Azure DevOps Server, Linear, or Trello through the GitKraken MCP Server. The comment is Markdown, converted to Jira's format for Jira; Azure DevOps expects HTML.
+
+Use this tool when you want to:
+
+- Add a comment to an issue
+
+| Property | Value |
+|----------|-------|
+| Category | Issues |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `comment` | string | Yes | The text content of the comment (markdown; converted to Jira's format for Jira. Azure DevOps expects HTML) |
+| `issue_id` | string | Yes | The ID of the issue to comment on |
+| `provider` | string | Yes | Specify the issue provider. Default is JIRA. One of: `github`, `gitlab`, `jira`, `azure`, `azure_devops_server`, `linear`, `trello` |
+| `azure_organization` | string | No | Optionally set the Azure DevOps organization name. Required for Azure DevOps |
+| `azure_project` | string | No | Optionally set the Azure DevOps project name. Required for Azure DevOps |
+| `repository_name` | string | No | Repository name. This is required for GitHub and GitLab |
+| `repository_organization` | string | No | Organization name. This is required for GitHub and GitLab |
+
+---
+
+## issues_assigned_to_me Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-issues-assigned-to-me/
+Description: issues_assigned_to_me lists your issues from GitHub, GitLab, Jira, Azure DevOps, Linear, or Trello through GitKraken MCP, with filters and paging.
+
+Last updated: November 2026
+
+In the GitKraken MCP Server, `issues_assigned_to_me` fetches the issues assigned to the current user from one issue provider, one page at a time. Set `fields` to keep only the fields you need, since returning every field on a large list can overflow the context window.
+
+Use this tool when you want to:
+
+- Fetch issues assigned to you
+
+| Property | Value |
+|----------|-------|
+| Category | Issues |
+| Read-only | Yes |
+| Destructive | No |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `provider` | string | Yes | Specify the issue provider. Default is JIRA. One of: `github`, `gitlab`, `jira`, `azure`, `azure_devops_server`, `linear`, `trello` |
+| `assigned_to` | string | No | List only issues assigned to this user (username/email/accountId, provider-dependent). Mutually exclusive with assigned_to_me and unassigned. Not supported by Trello/Linear |
+| `assigned_to_me` | boolean | No | Whether to limit results to issues assigned to you. Defaults to true |
+| `azure_organization` | string | No | Optionally set the Azure DevOps organization name. Required for Azure DevOps |
+| `azure_project` | string | No | Optionally set the Azure DevOps project name. Required for Azure DevOps |
+| `fields` | string | No | Optional comma-separated list of top-level fields to keep on each result. Recommended for list/overview calls: omitting it returns every field, which on large lists can overflow the context window. Omit only when you need the full objects. If every requested name is unknown, the request is rejected; field names are case-sensitive. Available fields: id, url, number, provider, repoName, repoOwner, repoHost, project, title, description, issueType, status, updatedAt, assignees, comments, childIssues |
+| `is_closed` | boolean | No | Set to true to return closed/done issues instead of open issues. Defaults to false |
+| `issue_type` | string | No | Issue type. Jira only (e.g. Bug, Story, Task) |
+| `page` | number | No | Optional parameter to specify the page number, defaults to 1 |
+| `project` | string | No | Project key. Jira only (e.g. GKDEV) |
+| `repository_name` | string | No | Repository name. GitHub only; must be combined with repository_organization |
+| `repository_organization` | string | No | Organization name. GitHub only |
+| `unassigned` | boolean | No | Set to true to list only unassigned issues. Mutually exclusive with assigned_to_me and assigned_to. Not supported by Trello |
+
+---
+
+## issues_create Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-issues-create/
+Description: Create an issue in GitHub, GitLab, Jira, Azure DevOps, Linear, or Trello, with labels and assignees, using the issues_create tool in GitKraken MCP.
+
+Last updated: November 2026
+
+The `issues_create` tool in the GitKraken MCP Server creates a new issue in GitHub, GitLab, Jira, Azure DevOps, Azure DevOps Server, Linear, or Trello. For Jira, `repository_name` is the project key; for Linear, `repository_organization` is the team UUID, key, or name.
+
+| Property | Value |
+|----------|-------|
+| Category | Issues |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `provider` | string | Yes | Specify the issue provider. Default is JIRA. One of: `github`, `gitlab`, `jira`, `azure`, `azure_devops_server`, `linear`, `trello` |
+| `title` | string | Yes | The title of the issue |
+| `assignees` | array of string | No | Optional list of assignees. GitHub: usernames; GitLab: user IDs; Jira/Linear/Azure: first entry is used |
+| `azure_organization` | string | No | Optionally set the Azure DevOps organization name. Required for Azure DevOps |
+| `azure_project` | string | No | Optionally set the Azure DevOps project name. Required for Azure DevOps |
+| `body` | string | No | The body/description of the issue (markdown; converted to Jira's format for Jira. Azure DevOps expects HTML) |
+| `issue_type` | string | No | Issue type. Jira only (e.g. Bug, Story, Task); defaults to Task |
+| `labels` | array of string | No | Optional list of label names to apply |
+| `repository_name` | string | No | Repository name. Required for GitHub/GitLab; required for Jira, where it is the project key (e.g. GKCLI) |
+| `repository_organization` | string | No | Organization name. Required for GitHub/GitLab; for Linear use as team identifier |
+
+---
+
+## issues_get_detail Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-issues-get-detail/
+Description: Look up one issue by number, Jira key, or Linear ID and get its details with issues_get_detail, a read-only GitKraken MCP Server tool.
+
+Last updated: November 2026
+
+Agents call `issues_get_detail` in the GitKraken MCP Server to retrieve detailed information about one issue by its number or ID, such as `#123` on GitHub or GitLab, `PROJ-123` in Jira, or a Linear UUID.
+
+Use this tool when you want to:
+
+- Get details for a specific issue
+
+| Property | Value |
+|----------|-------|
+| Category | Issues |
+| Read-only | Yes |
+| Destructive | No |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `issue_id` | string | Yes | The Number or ID of the issue to retrieve. Supported formats include GitHub/GitLab numeric IDs (e.g., 123 or #123), Jira keys (e.g., PROJ-123), Linear issue IDs (UUID format), etc |
+| `provider` | string | Yes | Specify the issue provider. Default is JIRA. One of: `github`, `gitlab`, `jira`, `azure`, `azure_devops_server`, `linear`, `trello` |
+| `azure_organization` | string | No | Optionally set the Azure DevOps organization name. Required for Azure DevOps |
+| `azure_project` | string | No | Optionally set the Azure DevOps project name. Required for Azure DevOps |
+| `repository_name` | string | No | Repository name. This is required for GitHub and GitLab |
+| `repository_organization` | string | No | Organization name. This is required for GitHub and GitLab |
+
+---
+
+## Pull Requests Tools in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tools-pull-requests/
+Description: With a Pro or higher plan, agents can create, find, review, and read pull requests through the Pull Requests tools in the GitKraken MCP Server.
+
+Last updated: November 2026
+
+In the GitKraken MCP Server, the Pull Requests tools create PRs and reviews, find PRs assigned to you, and retrieve PR comments and details. They require **Pro or higher**.
+
+---
+
+---
+
+## pull_request_assigned_to_me Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-pull-request-assigned-to-me/
+Description: Find pull requests you authored, are assigned to, or review on GitHub, GitLab, Bitbucket, or Azure DevOps with pull_request_assigned_to_me in GitKraken MCP.
+
+Last updated: November 2026
+
+The GitKraken MCP Server's `pull_request_assigned_to_me` tool searches pull requests where you are the assignee, author, or reviewer on GitHub, GitLab, Bitbucket, Azure DevOps, or Azure DevOps Server. Pull requests where you are a requested reviewer are included when `reviewer` is true, on GitHub and GitLab only.
+
+Use this tool when you want to:
+
+- Find PRs where you are assignee, author, or reviewer
+
+| Property | Value |
+|----------|-------|
+| Category | Pull Requests |
+| Read-only | Yes |
+| Destructive | No |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `provider` | string | Yes | Specify the git provider. One of: `github`, `gitlab`, `bitbucket`, `azure`, `azure_devops_server` |
+| `azure_project` | string | No | Optionally set the Azure DevOps project name of the pull request. Required for Azure DevOps |
+| `fields` | string | No | Optional comma-separated list of top-level fields to keep on each result. Recommended for list/overview calls: omitting it returns every field, which on large lists can overflow the context window. Omit only when you need the full objects. If every requested name is unknown, the request is rejected; field names are case-sensitive. Available fields: timestampCreatedAt, updatedAt, mergedAt, closedAt, title, description, url, state, owner, repoName, repoHost, provider, id, nodeId, repositoryId, projectId, organization, files, clone, number, merged, draft, approved, authoredByMe, headBranch, baseBranch, headRepo, author, assignees, reviews, reviewDecision, mergeableState, buildStatuses, baseRef, headRef, additions, deletions, changedFiles, filesTruncated, currentViewer |
+| `is_closed` | boolean | No | Set to true if you want to search for closed pull requests |
+| `page` | number | No | Optional parameter to specify the page number, defaults to 1 |
+| `repository_name` | string | No | Set the repository name of the pull request. Required for Azure DevOps and Bitbucket |
+| `repository_organization` | string | No | Set the organization name of the pull request. Required for Azure DevOps and Bitbucket |
+| `reviewer` | boolean | No | Set to true to also include pull requests where you are a requested reviewer. Supported by github, github_enterprise, gitlab, gitlab_self_hosted; ignored for Azure DevOps and Bitbucket |
+| `with_branches` | boolean | No | Include head/base branch names on each result. For GitHub this triggers an extra API call per PR, so leave off unless branches are needed |
+
+---
+
+## pull_request_create Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-pull-request-create/
+Description: pull_request_create opens a pull request, or a draft, from one branch into another on GitHub, GitLab, Bitbucket, or Azure DevOps through GitKraken MCP.
+
+Last updated: November 2026
+
+From the GitKraken MCP Server, `pull_request_create` creates a new pull request that merges a source branch into a target branch on GitHub, GitLab, Bitbucket, Azure DevOps, or Azure DevOps Server. Set `is_draft` to create it as a draft, or `assign_to_me` to assign it to you where the provider supports that.
+
+| Property | Value |
+|----------|-------|
+| Category | Pull Requests |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `provider` | string | Yes | Specify the git provider. One of: `github`, `gitlab`, `bitbucket`, `azure`, `azure_devops_server` |
+| `repository_name` | string | Yes | Set the repository name of the pull request. Required for Azure DevOps and Bitbucket |
+| `repository_organization` | string | Yes | Set the organization name of the pull request. Required for Azure DevOps and Bitbucket |
+| `source_branch` | string | Yes | Source branch from which the pull request will be created |
+| `target_branch` | string | Yes | Target branch where the pull request will be merged |
+| `title` | string | Yes | The title of the pull request |
+| `assign_to_me` | boolean | No | Assign the newly created pull request to the current authenticated user when supported by the provider |
+| `azure_project` | string | No | Optionally set the Azure DevOps project name of the pull request. Required for Azure DevOps |
+| `body` | string | No | The body/description of the pull request |
+| `is_draft` | boolean | No | Create as draft pull request |
+
+---
+
+## pull_request_create_review Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-pull-request-create-review/
+Description: pull_request_create_review in GitKraken MCP posts a review comment on a GitHub, GitLab, Bitbucket, or Azure DevOps pull request and can approve it.
+
+Last updated: November 2026
+
+With `pull_request_create_review`, the GitKraken MCP Server posts a review on a pull request in GitHub, GitLab, Bitbucket, Azure DevOps, or Azure DevOps Server, using the comment you pass in `review`. Set `approve` to true to approve the pull request as well.
+
+Use this tool when you want to:
+
+- Create a review for a pull request
+
+| Property | Value |
+|----------|-------|
+| Category | Pull Requests |
+| Read-only | No |
+| Destructive | Yes |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `provider` | string | Yes | Specify the git provider. One of: `github`, `gitlab`, `bitbucket`, `azure`, `azure_devops_server` |
+| `pull_request_id` | string | Yes | ID of the pull request to create the review for |
+| `repository_name` | string | Yes | Set the repository name of the pull request. Required for Azure DevOps and Bitbucket |
+| `repository_organization` | string | Yes | Set the organization name of the pull request. Required for Azure DevOps and Bitbucket |
+| `review` | string | Yes | Comment to add to the pull request review |
+| `approve` | boolean | No | Set to true if you want to approve the pull request |
+| `azure_project` | string | No | Optionally set the Azure DevOps project name of the pull request. Required for Azure DevOps |
+
+---
+
+## pull_request_get_comments Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-pull-request-get-comments/
+Description: Read all comments on a GitHub, GitLab, Bitbucket, or Azure DevOps pull request with pull_request_get_comments, a read-only GitKraken MCP tool.
+
+Last updated: November 2026
+
+`pull_request_get_comments` gets all comments on a pull request through the GitKraken MCP Server, given its `pull_request_id`, `repository_name`, and `repository_organization`. The tool is read-only and works with GitHub, GitLab, Bitbucket, Azure DevOps, and Azure DevOps Server.
+
+Use this tool when you want to:
+
+- Get all comments on a pull request
+
+| Property | Value |
+|----------|-------|
+| Category | Pull Requests |
+| Read-only | Yes |
+| Destructive | No |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `provider` | string | Yes | Specify the git provider. One of: `github`, `gitlab`, `bitbucket`, `azure`, `azure_devops_server` |
+| `pull_request_id` | string | Yes | ID of the pull request to add the comment to |
+| `repository_name` | string | Yes | Set the repository name of the pull request |
+| `repository_organization` | string | Yes | Set the organization name of the pull request |
+| `azure_project` | string | No | Optionally set the Azure DevOps project name of the pull request. Required for Azure DevOps |
+
+---
+
+## pull_request_get_detail Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-pull-request-get-detail/
+Description: The pull_request_get_detail tool in GitKraken MCP returns a pull request's details and, except on Azure DevOps, the files it changes.
+
+Last updated: November 2026
+
+Through the GitKraken MCP Server, `pull_request_get_detail` gets the details of one pull request by its `pull_request_id`. Set `pull_request_files` to true to also retrieve the files changed in the pull request, which Azure DevOps does not support.
+
+Use this tool when you want to:
+
+- Get pull request details only
+
+| Property | Value |
+|----------|-------|
+| Category | Pull Requests |
+| Read-only | Yes |
+| Destructive | No |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `provider` | string | Yes | Specify the git provider. One of: `github`, `gitlab`, `bitbucket`, `azure`, `azure_devops_server` |
+| `pull_request_id` | string | Yes | ID of the pull request to retrieve |
+| `repository_name` | string | Yes | Set the repository name of the pull request |
+| `repository_organization` | string | Yes | Set the organization name of the pull request |
+| `azure_project` | string | No | Optionally set the Azure DevOps project name of the pull request. Required for Azure DevOps |
+| `pull_request_files` | boolean | No | Set to true if you want to retrieve the files changed in the pull request. Not supported by Azure DevOps. On GitHub and GitLab the list is paged past the provider's first page. `changedFiles` is the provider-reported total where the provider supplies one; it is absent otherwise, and Bitbucket never supplies it. `filesTruncated` is true when the returned list is known to be short and absent otherwise; Bitbucket Cloud never sets it because that provider gives no completeness signal. `diffOmitted` on a file means its patch, blob sha and urls were elided to bound the response size. `additions`, `deletions` and `changes` are populated on GitHub only. The `files` key is null, not absent, when this parameter is not set |
+
+---
+
+## Repository Tools in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tools-repository/
+Description: Agents read file content from public repos on any plan, and from private repos on Pro or higher, with the GitKraken MCP Server's Repository tool.
+
+Last updated: November 2026
+
+`repository_get_file_content`, the Repository tool in the GitKraken MCP Server, gets file content from a repository. It works on all plans for public repos and needs **Pro or higher** for private repos.
+
+---
+
+---
+
+## repository_get_file_content Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-repository-get-file-content/
+Description: Fetch a file at a branch, tag, or commit SHA from a GitHub, GitLab, Bitbucket, or Azure DevOps repository with GitKraken MCP's repository_get_file_content.
+
+Last updated: November 2026
+
+`repository_get_file_content` in the GitKraken MCP Server gets the content of a file from a repository on GitHub, GitLab, Bitbucket, Azure DevOps, or Azure DevOps Server, at the branch, tag, or commit SHA set in `ref`.
+
+Use this tool when you want to:
+
+- Get file content from a repository
+
+| Property | Value |
+|----------|-------|
+| Category | Repository |
+| Read-only | Yes |
+| Destructive | No |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `file_path` | string | Yes | File path to retrieve from the repository |
+| `provider` | string | Yes | Specify the git provider. One of: `github`, `gitlab`, `bitbucket`, `azure`, `azure_devops_server` |
+| `ref` | string | Yes | Set the branch, tag, or commit SHA to retrieve the file from |
+| `repository_name` | string | Yes | Set the repository name of the pull request. Required for Azure DevOps and Bitbucket |
+| `repository_organization` | string | Yes | Set the organization name of the pull request. Required for Azure DevOps and Bitbucket |
+| `azure_project` | string | No | Optionally set the Azure DevOps project name of the pull request. Required for Azure DevOps |
+
+---
+
+## MCP Apps Tools in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tools-mcp-apps/
+Description: app_tool_box and app_update_user_preferences are app-only GitKraken MCP Server tools that GitKraken MCP Apps call; agents must not call them.
+
+Last updated: November 2026
+
+Only GitKraken MCP Apps call the MCP Apps tools in the GitKraken MCP Server, which run the app interface. They are listed for reference: agents must not call them. See [GitKraken MCP Apps](/mcp/mcp-apps/).
+
+---
+
+---
+
+## app_tool_box Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-app-tool-box/
+Description: GitKraken MCP Apps call app_tool_box on the GitKraken MCP Server to run app helper actions; agents must not call this app-only tool.
+
+Last updated: November 2026
+
+`app_tool_box` is an internal helper in the GitKraken MCP Server that GitKraken MCP Apps call to run app actions, chosen with the `action` parameter. It is app-only, and agents must not call this tool.
+
+| Property | Value |
+|----------|-------|
+| Category | MCP Apps |
+| Read-only | No |
+| Destructive | No |
+| App-only | Yes: called by GitKraken MCP Apps; agents must not call it |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `action` | string | Yes | App helper action to execute. Supported values: 'git_status_data', 'git_graph_data', 'git_graph_commit_changes', 'git_graph_targets', 'compose_history', 'git_status_line_changes', 'open_diff', 'open_file', 'open_in_explorer', 'detected_editors', 'git_push', 'git_pull', 'git_fetch', 'git_add_or_commit', 'git_generate_commit_message', 'git_stash', 'app_feedback', 'gitlens_ping', 'gitlens_open_graph', 'update_user_preferences', 'interaction_telemetry', 'user_status', 'save_auth_code', 'purchase_url', 'start_trial', 'resend_email', 'ai_models_list', 'ai_model_set', 'settings_snapshot', 'settings_account_url', 'settings_organizations', 'settings_set_organization', 'compose_plan', 'compose_plan_start', 'compose_plan_status', 'compose_plan_cancel', 'compose_open_diff', 'compose_apply_plan', 'git_resolve_data', 'git_resolve_prepare_start', 'git_resolve_prepare_status', 'git_resolve_prepare_cancel', 'git_resolve_file_retry', 'git_resolve_file_open_diff', 'git_resolve_apply', 'git_resolve_discard' |
+| `directory` | string | No |  |
+| `options` | object | No | Per-action options. Supported keys depend on the 'action' value and include 'app_name', 'base_remote_url', 'base_sha', 'code', 'comment', 'commit_id', 'commit_sha', 'context', 'cursor', 'custom_instructions', 'data', 'description', 'direction', 'editor_id', 'file_allow_list', 'file_path', 'files', 'files_json', 'focused_file_paths', 'force', 'git_action', 'git_commit_composer_app_collapsed', 'git_graph_app_collapsed', 'git_status_app_collapsed', 'guidance', 'head_remote_url', 'head_sha', 'include_untracked', 'instructions', 'interaction', 'issue_url', 'job_id', 'launchpad_issue_filters', 'launchpad_pr_filters', 'launchpad_stale_threshold_days', 'launchpad_view', 'message', 'organization_id', 'page', 'plan_json', 'pr_number', 'pr_url', 'provider', 'providers', 'range_start_sha', 'refresh', 'sentiment', 'session_id', 'source_type', 'staged_only', and 'target_branch' |
+
+---
+
+## app_update_user_preferences Tool in the GitKraken MCP Server
+
+URL: https://help.gitkraken.com/mcp/mcp-tool-app-update-user-preferences/
+Description: GitKraken MCP Apps use app_update_user_preferences to save collapsed-state and Launchpad preferences on the GitKraken MCP Server; agents must not call it.
+
+Last updated: November 2026
+
+In the GitKraken MCP Server, `app_update_user_preferences` saves GitKraken CLI user preferences for GitKraken MCP Apps, such as whether the Git Graph, Git Status, and Git Commit Composer apps start collapsed and which Launchpad view and filters are selected. Only GitKraken MCP Apps call it; agents must not call this tool.
+
+| Property | Value |
+|----------|-------|
+| Category | MCP Apps |
+| Read-only | No |
+| Destructive | No |
+| App-only | Yes: called by GitKraken MCP Apps; agents must not call it |
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `git_commit_composer_app_collapsed` | boolean | No | When true, future Git Commit Composer overview app loads start in the collapsed state |
+| `git_graph_app_collapsed` | boolean | No | When true, future Git Graph overview app loads start in the collapsed state |
+| `git_status_app_collapsed` | boolean | No | When true, future Git Status overview app loads start in the collapsed state |
+| `launchpad_issue_filters` | string | No | Serialized issue filter selections for Launchpad |
+| `launchpad_pr_filters` | string | No | Serialized pull request filter selections for Launchpad |
+| `launchpad_stale_threshold_days` | integer | No | Number of days of inactivity after which a Launchpad pull request is treated as stale and de-prioritized. Minimum: 0 |
+| `launchpad_view` | string | No | Selected Launchpad view: pull-requests, issues, or all. One of: `pull-requests`, `issues`, `all` |
+
+---
+
+## GitKraken MCP Server Prompts Reference
+
+URL: https://help.gitkraken.com/mcp/mcp-prompts-reference/
+Description: GitKraken MCP Server prompts are listed with prompts/list and fetched with prompts/get; code_review_branch returns a branch name for a code review.
+
+Last updated: March 2026
+
+Prompts in the **GitKraken MCP Server** are preconfigured text prompts that help an agent use specific tools at the right point in a workflow. MCP clients list them with the `prompts/list` command.
+
+## Quick Start
+
+Prompts are invoked via the `prompts/get` MCP command. Unlike tools, which execute actions, prompts return pre-structured text you can pass directly to your agent.
+
+Example: generating a branch name for a code review:
+
+```
+Prompt: code_review_branch
+Context: "Reviewing PR #342: Add OAuth2 login support"
+```
+
+The prompt returns a branch name string your agent can use with `git_checkout` or `git_branch`.
+
+## Summary
+
+| Prompt | Category | Description |
+|--------|----------|-------------|
+| [code_review_branch](#code_review_branch) | Code Review | Generate a code review branch name based on the provided context. |
+
+---
+
+## Generate Code Review Branch Names
+
+### code_review_branch
+
+Generate a code review branch name. Provide the PR title, issue number, or a brief description of the changes being reviewed. Returns a branch name string.
+
+> **Use this when** you want a consistently named review branch and your team uses a naming convention based on the PR title or issue number.
+> **Use `git_branch` directly when** you already know the exact branch name you want.
+
+---
+
+## Set Up the GitKraken MCP Server in Amazon Q Developer
+
+URL: https://help.gitkraken.com/mcp/mcp-install-amazon-q-developer/
+Description: Add the GitKraken MCP Server to Amazon Q Developer from the MCP Servers pane in Q Chat, then set each toolset to Ask, Always Allow, or Deny.
+
+Last updated: March 2026
+
+Amazon Q Developer adds the GitKraken MCP Server from the MCP Servers pane in the Q Chat window, as a stdio server named `gitkraken` that runs `gk mcp`. After you save it, you can set each toolset to Ask, Always Allow, or Deny; by default, Q asks in the chat.
+
+> **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
+
+To configure GitKraken MCP in **Amazon Q Developer**:
+
+1. Inside of the Q Chat window, click the **Configure MCP Server** icon.
+
+Q Developer configure MCP Server.
+
+2. On the new MCP Servers pane, click the **+** icon on the top right.
+
+Q Developer add MCP server.
+
+3. Please insert the following:
+
+| Field       | Value       |
+| ----------- | ----------- |
+| Name        | gitkraken   |
+| Transport   | stdio       |
+| Command     | gk          |
+| Arguments   | mcp         |
+
+4. Click **Save** to finish adding the MCP server.
+
+5. After completing the setup, or as you need, you can edit permissions for individual toolsets to either Ask, Always Allow or Deny. By default, Q will always ask in the chat.
+
+Q Developer toolset permissions.
+
+---
+
+## Set Up the GitKraken MCP Server in Claude Code
+
+URL: https://help.gitkraken.com/mcp/mcp-install-claude-code/
+Description: Run claude mcp add -t stdio gitkraken gk mcp to add the GitKraken MCP Server to Claude Code, then check it with claude mcp list.
+
+Last updated: March 2026
+
+You add the GitKraken MCP Server to Claude Code with `claude mcp add -t stdio gitkraken gk mcp`, and `claude mcp list` then confirms it installed correctly.
+
+> **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
+
+To manually install the GitKraken MCP server in **Claude Code**, use the command line:
+
+1. Open your terminal and run the following command
+
+```bash
+claude
+```
+
+2. In the Claude REPL, enter the following command to add the GitKraken MCP Server
+
+```bash
+claude mcp add -t stdio gitkraken gk mcp
+```
+
+Use Claude Code to add a new MCP server.
+
+3. Verify the MCP server is installed correctly
+
+```bash
+claude mcp list
+```
+
+---
+
+## Set Up the GitKraken MCP Server in Claude Desktop
+
+URL: https://help.gitkraken.com/mcp/mcp-install-claude-desktop/
+Description: Connect Claude Desktop to the GitKraken MCP Server by adding it to claude_desktop_config.json from the Developer tab in Settings, then restart the app.
+
+Last updated: March 2026
+
+Claude Desktop connects to the GitKraken MCP Server through a `gitkraken` entry in `claude_desktop_config.json`, which you reach with **Edit Config** on the **Developer** tab in **Settings**. Restart Claude Desktop after you save the file.
+
+> **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
+
+To configure the GitKraken MCP Server in **Claude Desktop**:
+
+1. From the app toolbar, open **Settings**, then navigate to the **Developer** tab.
+
+Open the Developer tab in Claude Desktop settings.
+
+2. Click **Edit Config** to open the `claude_desktop_config.json` directory.
 3. Edit the file and paste in the following JSON:
 
 ```json
@@ -146,28 +1822,224 @@ To configure the GitKraken MCP Server in Claude Desktop:
 
 4. Save the file and restart Claude Desktop.
 
-#### Amazon Q Developer
+---
 
-To configure GitKraken MCP in Amazon Q Developer:
+## Set Up the GitKraken MCP Server in Codex Desktop
 
-1. Inside the Q Chat window, click the Configure MCP Server icon.
-2. On the new MCP Servers pane, click the + icon on the top right.
-3. Insert the following:
-   - Name: gitkraken
-   - Transport: stdio
-   - Command: gk
-   - Arguments: mcp
-4. Click Save.
-5. Edit permissions for individual toolsets to Ask, Always Allow, or Deny as needed.
+URL: https://help.gitkraken.com/mcp/mcp-install-codex-desktop/
+Description: In Codex Desktop, add the GitKraken MCP Server as a STDIO server in the MCP Servers tab of Settings, with gk as the command and mcp as the argument.
 
-#### Kiro IDE
+Last updated: March 2026
 
-To add MCP to the Kiro Agentic IDE:
+The GitKraken MCP Server is added to Codex Desktop as a STDIO server from the **MCP Servers** tab in **Settings**, with `gk` as the command and `mcp` as the argument.
+
+> **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
+
+To manually install the GitKraken MCP server in **Codex Desktop**:
+
+1. From the sidebar, open **Settings**, then navigate to the **MCP Servers** tab.
+
+2. Select **Add Server**
+
+3. Select the STDIO tab and please insert the following
+
+| Field       | Value       |
+| ----------- | ----------- |
+| Name        | gitkraken   |
+| Command     | gk          |
+| Arguments   | mcp         |
+
+---
+
+## Set Up the GitKraken MCP Server in Cursor
+
+URL: https://help.gitkraken.com/mcp/mcp-install-cursor/
+Description: Install and configure the GitKraken MCP Server in Cursor, through the GitLens command palette or a manual JSON config.
+
+Last updated: March 2026
+
+If GitLens is installed in Cursor, the **GitLens: Install GitKraken MCP Server** command sets up the GitKraken MCP Server for you. You can also add it by hand as a `gitkraken` entry in Cursor's MCP JSON config, from **View: Open MCP Settings**.
+
+> **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
+
+To install the GitKraken MCP Server in **Cursor**:
+
+**Option A: GitLens command palette (recommended if you have GitLens installed):**
+
+Run **GitLens: Install GitKraken MCP Server** from the command palette. This handles all configuration automatically.
+
+**Option B: Manual JSON config:**
+
+1. Open the command palette and select **View: Open MCP Settings**.
+
+Access MCP settings from the command palette in Cursor.
+
+2. If no servers are installed, click **Add Custom MCP** to begin setup.
+
+Add a new custom MCP server in Cursor.
+
+3. Add the GitKraken MCP Server configuration to the JSON file:
+
+```json
+{
+  "mcpServers": {
+    "gitkraken": {
+      "command": "gk",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+> **Note:** [Windows users must have the latest Microsoft Visual C++ Redistributable installed.](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
+
+---
+
+## Set Up the GitKraken MCP Server in Gemini CLI
+
+URL: https://help.gitkraken.com/mcp/mcp-install-gemini-cli/
+Description: Gemini CLI adds the GitKraken MCP Server with one command, gemini mcp add -t stdio gitkraken gk mcp, and lists it with gemini mcp list.
+
+Last updated: March 2026
+
+Run `gemini mcp add -t stdio gitkraken gk mcp` in Gemini CLI to add the GitKraken MCP Server, then `gemini mcp list` to check that it installed correctly.
+
+> **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
+
+To manually install the GitKraken MCP Server in **Gemini CLI**, use the command line:
+
+1. Open your terminal and run the following command
+
+```bash
+gemini
+```
+
+2. In the Gemini CLI, enter the following command to add the GitKraken MCP Server
+
+```bash
+gemini mcp add -t stdio gitkraken gk mcp
+```
+
+3. Verify the MCP server is installed correctly
+
+```bash
+gemini mcp list
+```
+
+---
+
+## Set Up the GitKraken MCP Server in Google Antigravity
+
+URL: https://help.gitkraken.com/mcp/mcp-install-antigravity/
+Description: In Google Antigravity, paste a gitkraken entry into the raw MCP config from Manage MCP Servers to add the GitKraken MCP Server.
+
+Last updated: March 2026
+
+In Google Antigravity, add the GitKraken MCP Server by pasting a `gitkraken` entry into the raw MCP config from **Manage MCP Servers** in the agent pane. Then check that the GitKraken MCP tools are enabled.
+
+> **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
+
+To add the GitKraken MCP Server to **Google Antigravity IDE**:
+
+1. Navigate to the agent pane, located to the right of the workspace, and click the ellipsis **...**.
+2. Select **MCP Servers** from the drop down.
+
+Antigravity MCP Servers
+
+3. Remaining in the agent pane, click **Manage MCP Servers**.
+
+Antigravity Manage MCP Servers
+
+4. On the new Manage MCPs file window, in the middle pane, click **View raw config**.
+
+Antigravity View raw config
+
+5. Paste the following json to the config file.
+
+```json
+{
+  "mcpServers": {
+    "gitkraken": {
+      "command": "gk",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+6. Verify the GitKraken MCP Tools are enabled.
+
+Antigravity GitKraken Tools Enabled
+
+---
+
+## Set Up the GitKraken MCP Server in JetBrains IntelliJ
+
+URL: https://help.gitkraken.com/mcp/mcp-install-jetbrains-intellij/
+Description: JetBrains IntelliJ users with JetBrains AI Assistant add the GitKraken MCP Server as JSON in the Model Context Protocol (MCP) settings.
+
+Last updated: March 2026
+
+In JetBrains IntelliJ, the GitKraken MCP Server is added through JetBrains AI Assistant, as a JSON configuration under **Settings > Tools > AI Assistant > Model Context Protocol (MCP)**.
+
+> **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
+
+To add the GitKraken MCP Server to **JetBrains IntelliJ**:
+
+> [JetBrains AI Assistant is required.](https://www.jetbrains.com/ai-assistant/)
+
+1. Navigate to **Settings > Tools > AI Assistant > Model Context Protocol (MCP)**.
+2. Click **Add** to create a new MCP server configuration.
+3. In the dialog, select **As JSON** from the dropdown.
+4. Paste the following configuration:
+
+```json
+{
+  "mcpServers": {
+    "gitkraken": {
+      "command": "gk",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+---
+
+## Set Up the GitKraken MCP Server in Kiro
+
+URL: https://help.gitkraken.com/mcp/mcp-install-kiro/
+Description: Add a gitkraken entry below the default uvx entry in Kiro's user mcp.json to set up the GitKraken MCP Server.
+
+Last updated: March 2026
+
+The GitKraken MCP Server goes into Kiro as a `gitkraken` entry in the user `mcp.json`, below the default **uvx** entry. You open that file with **Open MCP Config** in the MCP panel of the Kiro chat window, then **User Config**.
+
+> **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
+
+To add the GitKraken MCP Server to the **Kiro Agentic IDE**:
 
 1. Click the Kiro icon in the left panel.
-2. In the Kiro chat window, navigate to the MCP panel and click "Open MCP Config".
-3. On the mcp.json window click "User Config".
-4. Add the following configuration and save:
+
+Kiro Icon
+
+2. In the Kiro chat window, at the bottom, navigate to the MCP panel and click the **Open MCP Config** button.
+
+Kiro MCP Configuration
+
+3. On the **mcp.json** window click **User Config**
+
+4. Below the **uvx** entry (the default kiro environment) please add the following and save:
+
+```json
+"gitkraken": {
+      "command": "gk",
+      "args": ["mcp"],
+      "env": {},
+      "disabled": false,
+      "autoApprove": []
+    }
+```
+Your final json should look like the following:
 
 ```json
 {
@@ -190,285 +2062,80 @@ To add MCP to the Kiro Agentic IDE:
 }
 ```
 
-#### JetBrains IntelliJ
-
-JetBrains AI Assistant is required.
-
-To add the GitKraken MCP Server to JetBrains IntelliJ:
-
-1. Navigate to Settings > Tools > AI Assistant > Model Context Protocol (MCP).
-2. Click Add to create a new MCP server configuration.
-3. In the dialog, select "As JSON" from the dropdown.
-4. Paste the following configuration:
-
-```json
-{
-  "mcpServers": {
-    "gitkraken": {
-      "command": "gk",
-      "args": ["mcp"]
-    }
-  }
-}
-```
-
-#### Google Antigravity
-
-To add the GitKraken MCP Server to Google Antigravity IDE:
-
-1. Navigate to the agent pane and click the ellipsis (...).
-2. Select "MCP Servers" from the dropdown.
-3. Click "Manage MCP Servers".
-4. In the Manage MCPs file window, click "View raw config".
-5. Paste the following configuration:
-
-```json
-{
-  "mcpServers": {
-    "gitkraken": {
-      "command": "gk",
-      "args": ["mcp"]
-    }
-  }
-}
-```
-
-6. Verify the GitKraken MCP Tools are enabled.
-
-## Next Steps
-
-After completing installation, visit our Example Workflows page to see how the GitKraken MCP Server automates Git operations, issue tracking, and pull request workflows directly from your AI agent.
+Kiro MCP JSON example
 
 ---
 
-# Example Workflows
+## Set Up the GitKraken MCP Server in OpenAI Codex CLI
 
-URL: https://help.gitkraken.com/mcp/MCP-example-workflows/
+URL: https://help.gitkraken.com/mcp/mcp-install-codex-cli/
+Description: Add the GitKraken MCP Server to OpenAI Codex CLI with codex mcp add, once the GitKraken CLI is installed and signed in with gk auth login.
+
 Last updated: March 2026
 
-These example workflows show how an AI agent uses the GitKraken MCP Server to perform common Git and project management tasks, including querying assigned issues, starting work on a ticket, and investigating change history. Each workflow shows the agent prompt and the tools called.
+The `codex mcp add gitkraken -- gk mcp` command adds the GitKraken MCP Server to OpenAI Codex CLI, and `codex mcp list` shows whether it installed correctly.
 
-Requirements: Pro or higher plan. GitKraken CLI installed and authenticated (gk auth login). GitHub or Jira integration configured in GitKraken for issue-related workflows (Advanced or higher for Jira Data Center).
+> **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 
-| Workflow                              | Tools Called                                    | Integration Required |
-|---------------------------------------|-------------------------------------------------|----------------------|
-| Query assigned issues                 | issues_assigned_to_me                           | Jira or GitHub       |
-| Start work on a Jira issue            | issues_get_detail, git_branch, git_checkout     | Jira                 |
-| Debug and understand history          | git_blame                                       | Any Git repo         |
+To manually install the GitKraken MCP server in **Codex CLI**, use the command line:
 
-### Query Jira and GitHub for Assigned Issues
+1. Open your terminal and run the following command
 
-Use this when you want a unified view of issues assigned to you across Jira and/or GitHub without switching between tools.
-
-Manually checking Jira or GitHub for your assigned issues can be tedious. Instead, ask your agent:
-
-```
-What issues are assigned to me?
+```bash
+codex
 ```
 
-This prompt uses the issues_assigned_to_me tool to query Jira and/or GitHub and list all issues assigned to your account.
+2. In the Codex CLI, enter the following command to add the GitKraken MCP Server
 
-### Start Work on a Jira Issue
-
-Use this when you want to start work on a Jira ticket and have a properly named branch created automatically. Use git_branch directly when you already know the exact branch name you want and don't need issue details fetched.
-
-To start work on a specific task, use the following prompt:
-
-```
-Start work on Jira issue <issue-id>
+```bash
+codex mcp add gitkraken -- gk mcp
 ```
 
-Replace <issue-id> with the actual issue ID. The GitKraken MCP Server will call the issues_get_detail tool, fetch issue details, check your workspace, and create a new branch for that issue.
+3. Verify the MCP server is installed correctly
 
-Depending on your agent and model, your IDE may then modify related files or call tools such as git_status and git_add_or_commit.
-
-### Debug and Understand History
-
-Use this when you need to identify who changed a specific function and why, and want the context summarized automatically. Use GitLens inline blame instead when you already know the file and line and want a quick visual reference in your editor.
-
-While GitLens helps visualize commit history, it depends on meaningful commit messages. You can use the GitKraken MCP Server to investigate change history automatically.
-
-Ask:
-
+```bash
+codex mcp list
 ```
-Who last changed the <function-name> function and why?
-```
-
-The GitKraken MCP Server will call the git_blame tool and relevant Git commands to gather and summarize context for you.
-
-### Next Steps
-
-- Tools Reference: https://help.gitkraken.com/mcp/MCP-tools-reference/
-- Prompts Reference: https://help.gitkraken.com/mcp/MCP-prompts-reference/
 
 ---
 
-# Tools Reference
+## Set Up the GitKraken MCP Server in VS Code
 
-URL: https://help.gitkraken.com/mcp/MCP-tools-reference/
+URL: https://help.gitkraken.com/mcp/mcp-install-vscode/
+Description: Set up the GitKraken MCP Server in VS Code from the command palette as a stdio server that runs gk mcp, then find it under the Agent Mode tools icon.
+
 Last updated: March 2026
 
-Tools are a fundamental part of the MCP ecosystem. They are the building blocks of the GitKraken MCP Server and allow you to interact with Git and the integrations you have set up such as GitHub, GitLab, Jira, and Azure DevOps.
+**MCP: Add server...** in the VS Code command palette sets up the GitKraken MCP Server as a stdio server running `gk mcp`. The server then appears under the tools icon in **Agent Mode**; MCP tools must be enabled in VS Code settings for it to work.
 
-You can enable/disable them specifically within your chosen AI IDE or agent. This list will change over time as we add more tools and consolidate the existing ones.
+> **Prerequisites:** The [GitKraken CLI](https://www.gitkraken.com/cli) must be installed and authenticated before configuring any IDE. Run `gk auth login` in your terminal first.
 
-## Quick Start
+To install the GitKraken MCP Server in **VS Code**, use the command palette:
 
-The GitKraken MCP Server exposes tools that AI agents access via the tools/list MCP command. These tools cover Git operations, GitLens workflows, issue tracking, and pull request management across GitHub, GitLab, Jira, and Azure DevOps.
+1. Open the command palette and select **MCP: Add server...**
 
-Tools are organized into the following categories:
+Use the VS Code command palette to add a new MCP server.
 
-- Git: Stage files, commit, view blame, manage branches, checkout, log or diff, push, stash, check status, and manage worktrees. Available on all plans; private remote operations require Pro or higher.
-- GitKraken: List workspaces. Available on all plans.
-- GitLens: Open Commit Composer, open Launchpad, start work on an issue, start a PR review. Requires a GitLens plan.
-- Issues: Add comments, fetch assigned issues, retrieve issue details. Requires Pro or higher for cloud issue trackers (GitHub Issues, GitLab, Jira Cloud); Advanced or higher for enterprise trackers (Jira Data Center, Azure DevOps Server).
-- Pull Requests: Find assigned PRs, create reviews, retrieve comments, retrieve PR details. Requires Pro or higher.
-- Repository: Get file content. Available on all plans for public repos; Pro or higher for private repos.
+2. When prompted, select **stdio** as the server type.
 
-Requirements: GitKraken CLI installed and authenticated (gk auth login). Pro or higher for Issues, Pull Request, and private repo tools. Advanced or higher for enterprise Git and issue tracker integrations. GitLens 1.101.0 or later for GitLens tools.
+Select stdio as the server type.
 
-## Summary
+3. In the next prompt, enter the following command:
 
-| Tool                         | Category      | Description                                              |
-|------------------------------|---------------|----------------------------------------------------------|
-| git_add_or_commit            | Git           | Stage files or commit changes                            |
-| git_blame                    | Git           | Show line-by-line change history for a file              |
-| git_branch                   | Git           | List or create branches                                  |
-| git_checkout                 | Git           | Switch branches or restore working tree files            |
-| git_log_or_diff              | Git           | Show commit logs or diffs                                |
-| git_push                     | Git           | Push changes to a remote                                 |
-| git_stash                    | Git           | Stash changes in a dirty working directory               |
-| git_status                   | Git           | Show the working tree status                             |
-| git_worktree                 | Git           | List or add git worktrees                                |
-| gitkraken_workspace_list     | GitKraken     | List all GitKraken workspaces                            |
-| gitlens_commit_composer      | GitLens       | Open the commit composer in GitLens                      |
-| gitlens_launchpad            | GitLens       | Open Launchpad in GitLens                                |
-| gitlens_start_review         | GitLens       | Start a PR review workflow                               |
-| gitlens_start_work           | GitLens       | Start work on an issue                                   |
-| issues_add_comment           | Issues        | Add a comment to an issue                                |
-| issues_assigned_to_me        | Issues        | Fetch issues assigned to you                             |
-| issues_get_detail            | Issues        | Get details for a specific issue                         |
-| pull_request_assigned_to_me  | Pull Requests | Find PRs where you are assignee, author, or reviewer     |
-| pull_request_create_review   | Pull Requests | Create a review for a pull request                       |
-| pull_request_get_comments    | Pull Requests | Get all comments on a pull request                       |
-| pull_request_get_detail      | Pull Requests | Get details for a specific pull request                  |
-| repository_get_file_content  | Repository    | Get file content from a repository                       |
+```bash
+gk mcp
+```
 
-## When to Use Which Tool
+Enter gk mcp as the server command.
 
-| I want to...                                         | Use this tool                          |
-|------------------------------------------------------|----------------------------------------|
-| See who last changed a specific line                 | git_blame                              |
-| Review commit history or compare branches/commits    | git_log_or_diff                        |
-| Stage files before committing                        | git_add_or_commit (action: add)        |
-| Commit staged changes with a message                 | git_add_or_commit (action: commit)     |
-| Start work on an issue (creates branch + worktree)   | gitlens_start_work                     |
-| Create or list branches manually                     | git_branch                             |
-| Switch branches or restore files                     | git_checkout                           |
-| Review a pull request (diff view + agent workflow)   | gitlens_start_review                   |
-| Get pull request details only                        | pull_request_get_detail                |
-| Check working directory status                       | git_status                             |
-| Save work in progress without committing             | git_stash                              |
-| Push local commits to a remote                       | git_push                               |
-| List or create git worktrees                         | git_worktree                           |
-| List GitKraken workspaces                            | gitkraken_workspace_list               |
-| Get file content from a repository                   | repository_get_file_content            |
-| Open GitLens Launchpad                               | gitlens_launchpad                      |
-| Stage and compose a commit in GitLens UI             | gitlens_commit_composer                |
-| Fetch issues assigned to you                         | issues_assigned_to_me                  |
-| Get details for a specific issue                     | issues_get_detail                      |
-| Add a comment to an issue                            | issues_add_comment                     |
-| Find PRs where you are assignee, author, or reviewer | pull_request_assigned_to_me            |
-| Create a review for a pull request                   | pull_request_create_review             |
-| Get all comments on a pull request                   | pull_request_get_comments              |
+4. Provide a name for the server and press **Enter**.
 
-## Commit, Branch, and View History
+Assign a name to the GitKraken MCP Server.
 
-| Tool | Description |
-|---|---|
-| git_add_or_commit | Add file contents to the index (git add <pathspec>) or record changes to the repository (git commit -m <message> [files...]). Use the action parameter: add to stage files, commit to record a commit with a message. |
-| git_blame | Show what revision and author last modified each line of a file (git blame <file>). |
-| git_branch | List or create branches (git branch). |
-| git_checkout | Switch branches or restore working tree files (git checkout <branch>). |
-| git_log_or_diff | Show commit logs or changes between commits (git log --oneline or git diff). |
-| git_push | Update remote refs along with associated objects (git push). |
-| git_stash | Stash the changes in a dirty working directory (git stash). |
-| git_status | Show the working tree status (git status). |
-| git_worktree | List or add git worktrees. Use list to see all worktrees, or add to create a new one. |
+5. To verify, make sure you are in **Agent Mode**, then click the **tools icon** in the Agent Mode toolbar to confirm the GitKraken MCP Server appears in the list.
 
-## Access GitKraken Workspaces
+Click the tools icon in Agent Mode to confirm the GitKraken MCP Server is listed.
 
-| Tool | Description |
-|---|---|
-| gitkraken_workspace_list | Lists all GitKraken workspaces. |
-
-## Start Work and Reviews with GitLens
-
-| Tool | Description |
-|---|---|
-| gitlens_commit_composer | Opens commit composer in GitLens. |
-| gitlens_launchpad | Opens Launchpad in GitLens. |
-| gitlens_start_review | Gets PR details, opens a new worktree and window, opens the diff view, and starts an agent on review. |
-| gitlens_start_work | Gets issue details, opens a new worktree and window, and starts an agent on work. |
-
-## Query and Comment on Issues
-
-| Tool | Description |
-|---|---|
-| issues_add_comment | Add a comment to an issue. |
-| issues_assigned_to_me | Fetch all issues assigned to the current user. |
-| issues_get_detail | Retrieve detailed information about a specific issue by its unique ID. |
-
-## Review and Manage Pull Requests
-
-| Tool | Description |
-|---|---|
-| pull_request_assigned_to_me | Search pull requests where you are the assignee, author, or reviewer. |
-| pull_request_create_review | Create a review for a pull request. |
-| pull_request_get_comments | Get all comments on a pull request. |
-| pull_request_get_detail | Get details for a specific pull request. |
-
-## Read File Content
-
-| Tool | Description |
-|---|---|
-| repository_get_file_content | Get file content from a repository. |
+> **Note:** [MCP Tools must be enabled](https://code.visualstudio.com/docs/copilot/customization/mcp-servers#_enable-mcp-support-in-vs-code) in VS Code settings for the server to function.
 
 ---
-
-# Prompts Reference
-
-URL: https://help.gitkraken.com/mcp/MCP-prompts-reference/
-Last updated: March 2026
-
-Prompts are a higher-level feature of the GitKraken MCP Server. They help you save time on repetitive tasks by bundling preconfigured text prompts that also help enforce the usage of specific tools at the right time for the right workflow.
-
-You can think of them as bundled workflows that help save you typing time when prompting. This list will change over time as we add more prompts and fine-tune the existing ones.
-
-## Quick Start
-
-Prompts are invoked via the prompts/get MCP command. Unlike tools, which execute actions, prompts return pre-structured text you can pass directly to your agent.
-
-Example: generating a branch name for a code review:
-
-```
-Prompt: code_review_branch
-Context: "Reviewing PR #342: Add OAuth2 login support"
-```
-
-The prompt returns a branch name string your agent can use with git_checkout or git_branch.
-
-## Summary
-
-| Prompt               | Category     | Description                                                                                    |
-|----------------------|--------------|-----------------------------------------------------------------------------------------------|
-| code_review_branch   | Code Review  | Generate a code review branch name based on provided context                                   |
-
-## Generate Code Review Branch Names
-
-### code_review_branch
-
-Generate a code review branch name. Provide the PR title, issue number, or a brief description of the changes being reviewed. Returns a branch name string.
-
-Use this when you want a consistently named review branch and your team uses a naming convention based on the PR title or issue number.
-Use git_branch directly when you already know the exact branch name you want.

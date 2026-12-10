@@ -1,33 +1,40 @@
 import fs from "fs";
 import path from "path";
 import { Prompt } from "./types";
+import { pagesDir, replaceGeneratedRegion, tableCell } from "./render-shared";
+
+// Writes the prompt summary table into the live Prompts Reference page, between
+// <!-- generated:prompts:start --> and <!-- generated:prompts:end -->.
+// Front matter and the rest of the page are left untouched (render-shared.ts).
+// Scratch run: pnpm prompts -- --pages <copy of the MCP folder>
+
+const PAGE = path.join(pagesDir(), "MCP-prompts-reference.md");
+
+// Category from the prompt name prefix.
+const CATEGORIES: [string, string][] = [
+    ["code_review_", "Code Review"],
+];
+
+function category(name: string): string {
+    const hit = CATEGORIES.find(([prefix]) => name.startsWith(prefix));
+    if (!hit) {
+        console.warn(`warning: no category for prompt "${name}"; listed as "Other"`);
+        return "Other";
+    }
+    return hit[1];
+}
 
 const promptsRaw = fs.readFileSync(path.join(__dirname, "prompts.json"), "utf8");
 const promptsJson: { prompts: Prompt[] } = JSON.parse(promptsRaw);
 
-const promptsMarkdown = promptsJson.prompts.map((prompt) => {
-    return `
-### ${prompt.name}
+const rows = [...promptsJson.prompts]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((prompt) => `| [${prompt.name}](#${prompt.name}) | ${category(prompt.name)} | ${tableCell(prompt.description)} |`);
 
-${prompt.description}
-`;
-});
+const generated = [
+    "| Prompt | Category | Description |",
+    "|--------|----------|-------------|",
+    ...rows,
+].join("\n");
 
-const template = `
----
-title: Prompts Reference
-description: List of Prompts accessible to AI/LLMs via the MCP prompts/list command
-taxonomy:
-  category: MCP
----
-
-Prompts are a higher level feature of the Model Context Protocol (MCP). They help you save time on repetetive tasks by bundling preconfigured text prompts that also help enforce the usage of specific tools at the right time for the right workflow.
-
-You can think of them as bundled workflows that help save you typing time when prompting.
-
-The prompts available are listed below. This list will change over time as we add more prompts and fine-tune the existing ones.
-
-${promptsMarkdown.join("\n")}
-`;
-
-fs.writeFileSync(path.join(__dirname, "MCP", "04-prompts-reference.md"), template);
+replaceGeneratedRegion("prompts", PAGE, generated);

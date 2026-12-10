@@ -1,21 +1,33 @@
 ---
-title: Prompts Reference
-description: List of Prompts accessible to AI/LLMs via the MCP prompts/list command
+title: GitKraken MCP Server Prompts Reference
+description: "GitKraken MCP Server prompts are listed with prompts/list and fetched with prompts/get; code_review_branch returns a branch name for a code review."
+post_date: "2025-09-11 20:06:04"
+post_excerpt: "GitKraken MCP Server prompts are listed with prompts/list and fetched with prompts/get; code_review_branch returns a branch name for a code review."
 product: "GitKraken MCP Server"
+feature: "Prompts"
 content_type: "reference"
 audience: "agent"
 plan_required: "all"
+git_hosts: [n/a]
+integrations: []
 status: "GA"
 last_verified: "2026-03"
+llms_include: true
+tags: [prompts, prompts-get, code-review-branch, branch-naming, code-review]
 taxonomy:
   category: MCP
+custom_fields:
+    nav_category: "mcp-prompts-reference"
+    nav_label: "Prompts Reference"
+    nav_order: 50
+    nav_parent: ""
+    page_type: "content"
+    rank_math_description: "GitKraken MCP Server prompts are listed with prompts/list and fetched with prompts/get; code_review_branch returns a branch name for a code review."
 ---
 
 <kbd>Last updated: March 2026</kbd>
 
-Prompts are a higher-level feature of the **GitKraken MCP Server**. They help you save time on repetitive tasks by bundling preconfigured text prompts that also help enforce the usage of specific tools at the right time for the right workflow.
-
-You can think of them as bundled workflows that help save you typing time when prompting. This list will change over time as we add more prompts and fine-tune the existing ones.
+Prompts in the **GitKraken MCP Server** are preconfigured text prompts that help an agent use specific tools at the right point in a workflow. MCP clients list them with the `prompts/list` command.
 
 ## Quick Start
 
@@ -32,9 +44,13 @@ The prompt returns a branch name string your agent can use with `git_checkout` o
 
 ## Summary
 
+<!-- generated:prompts:start -->
+
 | Prompt | Category | Description |
 |--------|----------|-------------|
-| [code_review_branch](#code_review_branch) | Code Review | Generate a code review branch name based on provided context |
+| [code_review_branch](#code_review_branch) | Code Review | Generate a code review branch name based on the provided context. |
+
+<!-- generated:prompts:end -->
 
 ---
 

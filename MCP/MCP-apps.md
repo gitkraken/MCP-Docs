@@ -1,14 +1,28 @@
 ---
 title: GitKraken MCP Apps
-description: Learn how to set up and use GitKraken MCP Apps, which provide interactive Git Status and Git Graph experiences in compatible MCP hosts.
+description: "GitKraken MCP Apps replace plain git_status and git_graph output with interactive Git Status and Git Graph apps in hosts that render them, such as VS Code."
+post_date: "2026-04-28 17:57:48"
+post_excerpt: "GitKraken MCP Apps replace plain git_status and git_graph output with interactive Git Status and Git Graph apps in hosts that render them, such as VS Code."
 product: "GitKraken MCP Server"
+feature: "MCP Apps"
 content_type: "how-to"
 audience: "developer"
 plan_required: "all"
+git_hosts: [generic]
+integrations: [vscode, vscode-insiders, claude-desktop]
 status: "preview"
 last_verified: "2026-04"
+llms_include: true
+tags: [mcp-apps, git-status, git-graph, app-tool-box, gk-mcp-install, config-files, read-only-mode, troubleshooting]
 taxonomy:
   category: MCP
+custom_fields:
+    nav_category: "mcp-apps"
+    nav_label: "GitKraken MCP Apps"
+    nav_order: 20
+    nav_parent: ""
+    page_type: "content"
+    rank_math_description: "GitKraken MCP Apps replace plain git_status and git_graph output with interactive Git Status and Git Graph apps in hosts that render them, such as VS Code."
 ---
 
 <kbd>Last updated: April 2026</kbd>
@@ -31,7 +45,7 @@ taxonomy:
 gk mcp install <client>
 ```
 
-Replace `<client>` with your host name (for example, `vscode`, `vscode-insiders`, or `claude-desktop`). This generates and writes the configuration automatically. If your host is not supported by the install command, see [Manual configuration](#generate-the-configuration) below.
+Replace `<client>` with your host name (for example, `vscode`, `vscode-insiders`, or `claude-desktop`). This generates and writes the configuration automatically. If your host is not supported by the install command, see [Manual configuration](#generate-the-configuration).
 
 3. Restart the host application.
 4. In a Git repository, ask `What changes are pending in the repo` to open the Git Status app, or `Visualize the commit history in a graph` to open the Git Graph app.
@@ -227,7 +241,7 @@ The base tool ran successfully, but the app did not render.
 **Check:**
 
 1. Restart the host after updating the config.
-2. Confirm your host supports MCP App rendering. See [Compatible hosts](#compatible-hosts) above.
+2. Confirm your host supports MCP App rendering. See [Compatible hosts](#compatible-hosts).
 
 ---
 
@@ -270,7 +284,7 @@ The base tool ran successfully, but the app did not render.
 
 **Check:**
 
-1. Confirm the config file is at the correct path for your host. See [Config file locations](#config-file-locations) above.
+1. Confirm the config file is at the correct path for your host. See [Config file locations](#config-file-locations).
 2. Confirm the config syntax matches the format expected by your host (JSON vs. TOML; `/servers` vs. `/mcpServers`).
 3. Confirm the `command` value points to a valid `gk` executable.
 4. Run `gk --version` in a terminal to verify the binary is accessible.
