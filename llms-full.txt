@@ -2,7 +2,7 @@
 
 > Official documentation for the GitKraken MCP Server, a tool that connects AI agents and IDEs to GitKraken's Git, issue tracking, and pull request workflows via the MCP standard.
 
-Generated: 2026-12-04
+Generated: 2026-12-10
 
 ---
 
